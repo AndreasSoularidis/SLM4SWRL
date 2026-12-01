@@ -23,23 +23,6 @@
     "If a missing dosing event has been observed for a patient with Parkinson disease more than 2 times, then send notification to the doctor for action.",
     "If a patient with Parkinson disease has a dose plan every 4 hours, and tremor and bradykinesia of the upper limb is identified within the boundaries of this interval then send notification to the doctor for action."
   ],
-  "FWP": [
-    "If a person has a measurement with high kurtosis, high signal entropy and low smoothness, then the person has a medium Parkinsonian severity.",
-    "If a person has a measurement with high kurtosis, low signal entropy and high smoothness, then the person has a medium healthy status.",
-    "If a person has a measurement with high kurtosis, low signal entropy and high smoothness, then the person has a medium Parkinsonian severity.",
-    "If a person has a measurement with high kurtosis, low signal entropy and low smoothness, then the person has a high Parkinsonian severity.",
-    "If a person has a measurement with high kurtosis, low signal entropy and medium smoothness, then the person has a high Parkinsonian severity.",
-    "If a person has a measurement with high kurtosis, medium signal entropy and high smoothness, then the person has a medium Parkinsonian severity.",
-    "If a person has a measurement with high kurtosis, medium signal entropy and low smoothness, then the person has a low healthy status.",
-    "If a person has a measurement with high kurtosis, medium signal entropy and low smoothness, then the person has a low Parkinsonian severity.",
-    "If a person has a measurement with high kurtosis, medium signal entropy and medium smoothness, then the person has a medium Parkinsonian severity.",
-    "If a person has a measurement with low kurtosis, high signal entropy and high smoothness, then the person has a high healthy status.",
-    "If a person has a measurement with low kurtosis, high signal entropy and high smoothness, then the person has a low Parkinsonian severity.",
-    "If a person has a measurement with low kurtosis, high signal entropy and low smoothness, then the person has a medium healthy status.",
-    "If a person has a measurement with low kurtosis, high signal entropy and low smoothness, then the person has a low Parkinsonian severity.",
-    "If a person has a measurement with low kurtosis, high signal entropy and medium smoothness, then the person has a medium healthy status.",
-    "If a person has a measurement with low kurtosis, medium signal entropy and high smoothness, then the person has a high healthy status."
-  ],
   "AUTOMATION": [
     "If two different states are both connected to the same transition, then both are synchronous states.",
     "If two different states are both active at the same time, then both are concurrent states.",

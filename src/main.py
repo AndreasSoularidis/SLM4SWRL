@@ -22,7 +22,7 @@ def parse_arguments():
   parser.add_argument("--model", default="ministral", help="Specify the model to use. Available options 'llama', 'mistral', 'qwen', 'ministral', 'gemma', 'gpt', etc.")
   parser.add_argument("--rag-type", default="embeddings", help="Specify the RAG type to use. Available options 'embeddings' or 'graph'")
   parser.add_argument("--serialization", default="turtle", help="Specify the serialization format if needed. Available options 'turtle', 'rdfxml', 'manchester'")
-  parser.add_argument("--domain", default="SAR", help="Specify the domain to use. Available options 'SAR' or 'PARKINSON'.")
+  parser.add_argument("--domain", default="SAR", help="Specify the domain to use. Available options 'SAR', 'PARKINSON' or 'AUTOMATION'.")
   parser.add_argument("--iterations", default=1, help="Number of iterations.")
   return parser.parse_args()
 
@@ -41,8 +41,6 @@ def get_ontology_file_for_domain(ontology_dir: str, domain: str) -> str:
       ontology_name = "Wear4PDmoveOnto"
     case "SAR":
       ontology_name = "beAWARE"
-    case "FWP":
-      ontology_name = "fwp_ontology"
     case "AUTOMATION":
       ontology_name = "Automation-I4.0-Ontology"
     case _:
