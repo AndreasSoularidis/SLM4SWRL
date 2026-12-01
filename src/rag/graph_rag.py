@@ -54,45 +54,45 @@ class GraphRAG(RAGEngineInterface):
   def breakCamelCaseEntities(self, entity: str) -> str:
     return re.sub(r'(?<!^)(?=[A-Z])', ' ', entity)
 
+  def escapeLuceneQuery(self, text: str) -> str:
+    """Escape Lucene special characters so the fulltext query parser doesn't choke on them."""
+    special_chars = r'+-&|!(){}[]^"~*?:\/'
+    escaped = re.sub(r'([' + re.escape(special_chars) + r'])', r'\\\1', text)
+    return escaped.strip()
 
   def get_entities(self, question: str, onto_classes: str) -> str:
     results_set = set()
     entities = self.extract_entities_from_text(question, onto_classes)
     for entity in entities.names:
-      search_query = self.breakCamelCaseEntities(entity)
+      search_query = self.escapeLuceneQuery(self.breakCamelCaseEntities(entity))
+      if not search_query:
+        continue
       # print(f"DEBUG: Searching for '{entity}' -> '{search_query}'")
       
       response = self.neo4j_connector.query(
         """ CALL db.index.fulltext.queryNodes('ontology', $query, {limit: 4})
-            YIELD node,score
-            CALL(node) {
-              WITH node
-              MATCH (node)-[r]->(neighbor)
-              RETURN  
-                ':' + CASE 
-                  WHEN node.uri CONTAINS '#' THEN split(node.uri, '#')[-1]
-                  ELSE split(node.uri, '/')[-1]
-                END + '  ' + 
-                replace(type(r), '__', ':') + '  ' + 
-                ':' + CASE 
-                  WHEN neighbor.uri CONTAINS '#' THEN split(neighbor.uri, '#')[-1] + ' .'
-                  ELSE split(neighbor.uri, '/')[-1] + ' .'
-                END AS output
-              UNION ALL
-              WITH node
-              MATCH (node)<-[r]-(neighbor)
-              RETURN 
-                ':' + CASE 
-                  WHEN neighbor.uri CONTAINS '#' THEN split(neighbor.uri, '#')[-1]
-                  ELSE split(neighbor.uri, '/')[-1]
-                END + '  ' + 
-                replace(type(r), '__', ':') + '  ' +
-                ':' + CASE 
-                  WHEN node.uri CONTAINS '#' THEN split(node.uri, '#')[-1] + ' .'
-                  ELSE split(node.uri, '/')[-1] + ' .'
-                END AS output
-            }
-            RETURN output, score
+          YIELD node, score
+          CALL (node) {
+            MATCH (node)-[r]->(neighbor)
+            WHERE NOT node.uri STARTS WITH 'bnode://' AND NOT neighbor.uri STARTS WITH 'bnode://'
+            RETURN node AS s, r, neighbor AS o
+            UNION
+            MATCH (node)<-[r]-(neighbor)
+            WHERE NOT node.uri STARTS WITH 'bnode://' AND NOT neighbor.uri STARTS WITH 'bnode://'
+            RETURN neighbor AS s, r, node AS o
+            UNION
+            // properties that use the node as domain/range → their other domain/range
+            MATCH (node)<-[:rdfs__domain|rdfs__range]-(prop)-[r:rdfs__domain|rdfs__range]->(other)
+            WHERE other <> node
+              AND NOT prop.uri STARTS WITH 'bnode://' AND NOT other.uri STARTS WITH 'bnode://'
+            RETURN prop AS s, r, other AS o
+          }
+          WITH s, r, o, score
+          RETURN
+          ':' + CASE WHEN s.uri CONTAINS '#' THEN split(s.uri,'#')[-1] ELSE split(s.uri,'/')[-1] END
+          + '  ' + replace(type(r), '__', ':') + '  ' +
+          ':' + CASE WHEN o.uri CONTAINS '#' THEN split(o.uri,'#')[-1] ELSE split(o.uri,'/')[-1] END + ' .'
+          AS output, score;
         """,
         {"query": search_query},
       )
