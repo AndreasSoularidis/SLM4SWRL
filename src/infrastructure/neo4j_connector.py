@@ -1,6 +1,4 @@
 from langchain_neo4j import Neo4jGraph
-from neo4j import GraphDatabase
-
 
 class Neo4jConnector:
   def __init__(self, uri: str, username: str, password: str, enhanced_schema: bool = True):
@@ -9,7 +7,7 @@ class Neo4jConnector:
     nodes = schema['node_props']
     filtered_nodes = [node for node in nodes if node.startswith("owl")]
     entities = "(n:" + "|".join(filtered_nodes) + ")"
-    self.query(f"CREATE FULLTEXT INDEX ontology IF NOT EXISTS FOR {entities} ON EACH [n.rdfs__label]")
+    self.query(f"CREATE FULLTEXT INDEX ontology IF NOT EXISTS FOR {entities} ON EACH [n.uri, n.rdfs__label]")
 
   def close(self):
     self.graph.close()
