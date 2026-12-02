@@ -1,0 +1,1781 @@
+
+Rule 1:Natural Language: If two different states are both connected to the same transition, then both are synchronous states.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ hasConnectedToTransition(?s1, ?t) ^ hasConnectedToTransition(?s2, ?t) ^ differentFrom(?s1, ?s2) -> SynchronousState(?s1) ^ SynchronousState(?s2) 
+
+
+====================================================================================================
+Rule 2:Natural Language: If two different states are both active at the same time, then both are concurrent states.
+SWRL rule:
+State(?s1) ^ isActive(?s1, true) ^ State(?s2) ^ isActive(?s2, true) ^ differentFrom(?s1, ?s2) -> ConcurrentState(?s1) ^ ConcurrentState(?s2) 
+
+
+====================================================================================================
+Rule 3:Natural Language: If a state initializes a sequence and that sequence is a parent (top-level) sequence, then the state is an initial state.
+SWRL rule:
+State(?s) ^ initializesSequence(?s, ?seq) ^ belongsToParentSet(?seq, true) -> InitialState(?s). 
+
+
+
+
+====================================================================================================
+Rule 4:Natural Language: If a state finalizes a sequence and that sequence is a parent sequence, then the state is a final state.
+SWRL rule:
+State(?s) ^ finalizesSequence(?s, ?seq) ^ belongsToSequence(?seq, ?parentSeq) ^ isParentSetElement(?parentSeq, true) -> FinalState(?s) 
+
+
+
+
+====================================================================================================
+Rule 5:Natural Language: If a state is active, then it is the current state.
+SWRL rule:
+State(?s) ^ isActive(?s, true) -> CurrentState(?s). 
+
+
+====================================================================================================
+Rule 6:Natural Language: If a current state has a next state, then that state is a next state.
+SWRL rule:
+CurrentState(?cs) ^ hasNextState(?cs, ?ns) -> NextState(?ns). 
+
+
+
+
+====================================================================================================
+Rule 7:Natural Language: If a sequence is initialized by an initial state and finalized by a different final state, then the sequence is a parent sequence 
+SWRL rule:
+Sequence(?s) ^ initializesSequence(?s, ?i) ^ hasFinalState(?s, ?f) ^ differentFrom(?i, ?f) -> isParentSetElement(?s, true) 
+
+
+
+
+====================================================================================================
+Rule 8:Natural Language: If a sequence is finalized by one state whose next state is the (different) state that initializes the same sequence, then the sequence is a loop.
+SWRL rule:
+Sequence(?s) ^ finalizesSequence(?s, ?f1) ^ hasNextState(?f1, ?n) ^ initializesSequence(?n, ?s) ^ differentFrom(?f1, ?n) -> isLoop(?s) 
+
+
+
+
+====================================================================================================
+Rule 9:Natural Language: If a transition leads from exactly one state to one other state (the source is connected to the transition, the transition to the target, and the target is the source's next state), then it is a one-to-one transition.
+SWRL rule:
+Transition(?t) ^ hasPreviousState(?t, ?source) ^ isConnectedToTransition(?source, ?t) ^ hasNextState(?source, ?target) ^ isConnectedToState(?t, ?target) -> OneToOneTransition(?t) 
+
+
+====================================================================================================
+Rule 10:Natural Language: If one state is connected to a transition that is connected to two different next states, then the transition is a one-to-many transition.
+SWRL rule:
+State(?s) ^ isConnectedToTransition(?s, ?t) ^ hasPreviousState(?t, ?n1) ^ hasPreviousState(?t, ?n2) ^ differentFrom(?n1, ?n2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 11:Natural Language: If two different (source) states are connected to a transition that is connected to one common next state, and each (source) state has the common state as next state, then the transition is a many-to-one transition (a join)
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ connectedToTransition(?s1, ?t) ^ connectedToTransition(?s2, ?t) ^ hasNextState(?t, ?n) ^ hasNextState(?s1, ?n) ^ hasNextState(?s2, ?n) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 12:Natural Language: If two different (source) states are connected to a transition which is connected to two different target states, and each source has both targets as next states, then the transition is a many-to-many transition.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ Transition(?t) ^ connectedTo(?s1, ?t) ^ connectedTo(?s2, ?t) ^ State(?t1) ^ hasNextState(?t, ?t1) ^ State(?t2) ^ hasNextState(?t, ?t2) ^ differentFrom(?t1, ?t2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 13:Natural Language: If a state feeds two different transitions, and each of those transitions is also connected by another, distinct state, then the first state is a resource-shared state.
+SWRL rule:
+State(?s) ^ hasTransition(?s, ?t1) ^ hasTransition(?s, ?t2) ^ differentFrom(?t1, ?t2) ^ isConnectedToState(?t1, ?st1) ^ isConnectedToState(?t2, ?st2) ^ differentFrom(?st1, ?st2) -> Resource_SharedState(?s) 
+
+
+====================================================================================================
+Rule 14:Natural Language: If a function is the state function of a state, then it is a state function.
+SWRL rule:
+State(?s) ^ hasStateFunction(?s, ?f) -> StateFunction(?f) 
+
+
+====================================================================================================
+Rule 15:Natural Language: If a function is the transition function of a transition, then it is a transition function.
+SWRL rule:
+Function(?f) ^ hasTransitionFunction(?f, ?t) -> isTransitionFunction(?f) 
+
+
+====================================================================================================
+Rule 16:Natural Language: If a function calls a service, then it is a request function.
+SWRL rule:
+Function(?f) ^ callsAService(?f, ?s) -> RequestFunction(?f). 
+
+
+
+
+====================================================================================================
+Rule 17:Natural Language: If a transition's transition function returns 'true', then the transition is enabled
+SWRL rule:
+Transition(?t) ^ hasTransitionFunction(?t, ?f) ^ returnTrue(?f) -> isEnabled(?t, true) 
+
+
+====================================================================================================
+Rule 18:Natural Language: If a variable has data type 'boolean', then it is a digital variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "boolean") -> DigitalVariable(?v) 
+
+
+====================================================================================================
+Rule 19:Natural Language: If a variable has data type 'integer', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "integer") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 20:Natural Language: If a variable has data type 'long', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "long") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 21:Natural Language: If a variable has data type 'float', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "float") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 22:Natural Language: If a variable has data type 'double', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "double") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 23:Natural Language: If a variable has data type 'string', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "string") -> Data(?v). 
+
+
+====================================================================================================
+Rule 24:Natural Language: If a variable has data type 'array', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "array") -> Data(?v). 
+
+
+====================================================================================================
+Rule 25:Natural Language: If a variable monitors an object, then it is an input.
+SWRL rule:
+Variable(?v) ^ monitors(?v, ?o) -> Input(?v). 
+
+
+
+
+====================================================================================================
+Rule 26:Natural Language: If a variable acts over an object, then it is an output.
+SWRL rule:
+Variable(?v) ^ actsOver(?v, ?o) -> Output(?v). 
+
+
+
+
+====================================================================================================
+Rule 27:Natural Language: If a data item's transmitter identifier equals an actor's identifier, then that actor generates the data.
+SWRL rule:
+Data(?d) ^ hasTransmitter(?d, ?t_id) ^ Actor(?a) ^ hasIdentifier(?a, ?a_id) ^ (?t_id = ?a_id) -> generates(?a, ?d) 
+
+
+====================================================================================================
+Rule 28:Natural Language: If a data item's receiver identifier equals an actor's identifier, then that actor receives the data.
+SWRL rule:
+Data(?d) ^ hasReceiver(?d, ?receiverId) ^ Actor(?a) ^ hasIdentifier(?a, ?receiverId) -> receives(?a, ?d). 
+
+
+
+
+====================================================================================================
+Rule 29:Natural Language: If two agents have the same identifier, then they are the same individual.
+SWRL rule:
+Agent(?a1) ^ Agent(?a2) ^ hasIdentifier(?a1, ?id) ^ hasIdentifier(?a2, ?id) -> SameIndividual(?a1, ?a2) 
+
+
+====================================================================================================
+Rule 30:Natural Language: If two services have the same URI, then they are the same individual.
+SWRL rule:
+Service(?s1) ^ hasURI(?s1, ?uri) ^ Service(?s2) ^ hasURI(?s2, ?uri) -> sameIndividual(?s1, ?s2) 
+
+
+====================================================================================================
+Rule 31:Natural Language: If an agent belongs to architecture layer 1, then it is a Thing.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "1") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 32:Natural Language: If an agent belongs to architecture layer 2, then it is a Device.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "2") -> Device(?a). 
+
+
+====================================================================================================
+Rule 33:Natural Language: If an agent belongs to an architecture layer from 3 to 5 (inclusive), then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, ?layer) ^ swrlb:between(?layer, 3, 5) -> SoftwareResource(?a) 
+
+
+====================================================================================================
+Rule 34:Natural Language: If an agent has the feature 'Thing', then it is a Thing.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Thing") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 35:Natural Language: If an agent has the feature 'Device', then it is a Device.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Device") -> Device(?a) 
+
+
+====================================================================================================
+Rule 36:Natural Language: If an agent has the feature 'Robot', then it is a Robot.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Robot") -> Robot(?a). 
+
+
+====================================================================================================
+Rule 37:Natural Language: If an agent has the feature 'SoftwareResource', then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "SoftwareResource") -> SoftwareResource(?a). 
+
+
+====================================================================================================
+Rule 38:Natural Language: If an agent supports both TCP and OPC UA, then its interoperability degree is High.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, "OPC UA") -> hasInteroperabilityDegree(?a, "High") 
+
+
+====================================================================================================
+Rule 39:Natural Language: If an agent supports TCP and another protocol that is not OPC UA, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "OPC UA") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 40:Natural Language: If an agent supports OPC UA and another protocol that is not TCP, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "OPC UA") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "TCP") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 41:Natural Language: If an agent supports one protocol that is not TCP and a different protocol that is not OPC UA, then its interoperability degree is Low.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, ?p1) ^ differentFrom(?p1, "TCP") ^ supportsProtocol(?a, ?p2) ^ differentFrom(?p2, "OPC UA") -> hasInteroperabilityDegree(?a, "Low") 
+
+
+====================================================================================================
+Rule 42:Natural Language: If a standard concerns content containing 'Thing', then it standardizes every 'Thing'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ Thing(?c) -> Standardizes(?s, ?t). 
+
+
+
+
+====================================================================================================
+Rule 43:Natural Language: If a standard concerns content containing 'Device', then it standardizes every 'Device'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ contains(?c, "Device") -> Standardizes(?s, ?d). 
+
+
+
+
+====================================================================================================
+Rule 44:Natural Language: If a standard concerns content containing 'Robot', then it standardizes every 'Robot'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains(?c, "Robot") -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 45:Natural Language: If a standard concerns content containing 'SoftwareResource', then it standardizes every 'Software Resource'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains('SoftwareResource', ?c) -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 46:Natural Language: If a standard has an empty official resource, an empty DBpedia resource but an  non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 47:Natural Language: If a standard has an empty official resource, an empty DBpedia resource and empty software content, then its embedding capability is None.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:isEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:isEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:isEmpty(?o3) -> hasEmbeddingCapability(?s, "None")  
+
+
+====================================================================================================
+Rule 48:Natural Language: If a standard has an empty official resource and an empty DBpedia resource, but non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 49:Natural Language: If a standard has an empty official resource and empty software content, but a non-empty DBpedia resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasDBpediaResource(?s, ?dbpedia) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 50:Natural Language: If a standard has an empty DBpedia resource and empty software content, but a non-empty official resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 51:Natural Language: If a standard has an empty official resource, but a non-empty DBpedia resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ swrlb:isEmpty(?officialResource) ^ hasDBpediaResource(?s, ?dbpedia) ^ swrlb:isNotEmpty(?dbpedia) ^ hasSoftwareContent(?s, ?software) ^ swrlb:isNotEmpty(?software) -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 52:Natural Language: If a standard has an empty DBpedia resource, but a non-empty official resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ not(hasDBpediaResource(?s, ?dbpedia)) ^ hasOfficialResource(?s, ?official) ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Medium"). 
+
+
+
+
+====================================================================================================
+Rule 53:Natural Language: If a standard has empty software content, but a non-empty official resource and a non-empty DBpedia resource, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) ^ swrlb:notEqual(?o, "") ^ hasDBpediaResource(?s, ?db) ^ swrlb:notEqual(?db, "") -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 54:Natural Language: If a standard has a non-empty official resource, a non-empty DBpedia resource and non-empty software content, then its embedding capability is High.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:notEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:notEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:notEmpty(?o3) -> hasEmbeddingCapability(?s, "High")  
+
+
+====================================================================================================
+Rule 1:Natural Language: If two different states are both connected to the same transition, then both are synchronous states.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ hasConnectedToTransition(?s1, ?t) ^ hasConnectedToTransition(?s2, ?t) ^ differentFrom(?s1, ?s2) -> SynchronousState(?s1) ^ SynchronousState(?s2) 
+
+
+====================================================================================================
+Rule 2:Natural Language: If two different states are both active at the same time, then both are concurrent states.
+SWRL rule:
+State(?s1) ^ isActive(?s1, true) ^ State(?s2) ^ isActive(?s2, true) ^ differentFrom(?s1, ?s2) -> ConcurrentState(?s1) ^ ConcurrentState(?s2) 
+
+
+====================================================================================================
+Rule 3:Natural Language: If a state initializes a sequence and that sequence is a parent (top-level) sequence, then the state is an initial state.
+SWRL rule:
+State(?s) ^ initializesSequence(?s, ?seq) ^ belongsToParentSet(?seq, true) -> InitialState(?s). 
+
+
+
+
+====================================================================================================
+Rule 4:Natural Language: If a state finalizes a sequence and that sequence is a parent sequence, then the state is a final state.
+SWRL rule:
+State(?s) ^ finalizesSequence(?s, ?seq) ^ belongsToSequence(?seq, ?parentSeq) ^ isParentSetElement(?parentSeq, true) -> FinalState(?s) 
+
+
+
+
+====================================================================================================
+Rule 5:Natural Language: If a state is active, then it is the current state.
+SWRL rule:
+State(?s) ^ isActive(?s, true) -> CurrentState(?s). 
+
+
+====================================================================================================
+Rule 6:Natural Language: If a current state has a next state, then that state is a next state.
+SWRL rule:
+CurrentState(?cs) ^ hasNextState(?cs, ?ns) -> NextState(?ns). 
+
+
+
+
+====================================================================================================
+Rule 7:Natural Language: If a sequence is initialized by an initial state and finalized by a different final state, then the sequence is a parent sequence 
+SWRL rule:
+Sequence(?s) ^ initializesSequence(?s, ?i) ^ hasFinalState(?s, ?f) ^ differentFrom(?i, ?f) -> isParentSetElement(?s, true) 
+
+
+
+
+====================================================================================================
+Rule 8:Natural Language: If a sequence is finalized by one state whose next state is the (different) state that initializes the same sequence, then the sequence is a loop.
+SWRL rule:
+Sequence(?s) ^ finalizesSequence(?s, ?f1) ^ hasNextState(?f1, ?n) ^ initializesSequence(?n, ?s) ^ differentFrom(?f1, ?n) -> isLoop(?s) 
+
+
+
+
+====================================================================================================
+Rule 9:Natural Language: If a transition leads from exactly one state to one other state (the source is connected to the transition, the transition to the target, and the target is the source's next state), then it is a one-to-one transition.
+SWRL rule:
+Transition(?t) ^ hasPreviousState(?t, ?source) ^ isConnectedToTransition(?source, ?t) ^ hasNextState(?source, ?target) ^ isConnectedToState(?t, ?target) -> OneToOneTransition(?t) 
+
+
+====================================================================================================
+Rule 10:Natural Language: If one state is connected to a transition that is connected to two different next states, then the transition is a one-to-many transition.
+SWRL rule:
+State(?s) ^ isConnectedToTransition(?s, ?t) ^ hasPreviousState(?t, ?n1) ^ hasPreviousState(?t, ?n2) ^ differentFrom(?n1, ?n2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 11:Natural Language: If two different (source) states are connected to a transition that is connected to one common next state, and each (source) state has the common state as next state, then the transition is a many-to-one transition (a join)
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ connectedToTransition(?s1, ?t) ^ connectedToTransition(?s2, ?t) ^ hasNextState(?t, ?n) ^ hasNextState(?s1, ?n) ^ hasNextState(?s2, ?n) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 12:Natural Language: If two different (source) states are connected to a transition which is connected to two different target states, and each source has both targets as next states, then the transition is a many-to-many transition.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ Transition(?t) ^ connectedTo(?s1, ?t) ^ connectedTo(?s2, ?t) ^ State(?t1) ^ hasNextState(?t, ?t1) ^ State(?t2) ^ hasNextState(?t, ?t2) ^ differentFrom(?t1, ?t2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 13:Natural Language: If a state feeds two different transitions, and each of those transitions is also connected by another, distinct state, then the first state is a resource-shared state.
+SWRL rule:
+State(?s) ^ hasTransition(?s, ?t1) ^ hasTransition(?s, ?t2) ^ differentFrom(?t1, ?t2) ^ isConnectedToState(?t1, ?st1) ^ isConnectedToState(?t2, ?st2) ^ differentFrom(?st1, ?st2) -> Resource_SharedState(?s) 
+
+
+====================================================================================================
+Rule 14:Natural Language: If a function is the state function of a state, then it is a state function.
+SWRL rule:
+State(?s) ^ hasStateFunction(?s, ?f) -> StateFunction(?f) 
+
+
+====================================================================================================
+Rule 15:Natural Language: If a function is the transition function of a transition, then it is a transition function.
+SWRL rule:
+Function(?f) ^ hasTransitionFunction(?f, ?t) -> isTransitionFunction(?f) 
+
+
+====================================================================================================
+Rule 16:Natural Language: If a function calls a service, then it is a request function.
+SWRL rule:
+Function(?f) ^ callsAService(?f, ?s) -> RequestFunction(?f). 
+
+
+
+
+====================================================================================================
+Rule 17:Natural Language: If a transition's transition function returns 'true', then the transition is enabled
+SWRL rule:
+Transition(?t) ^ hasTransitionFunction(?t, ?f) ^ returnTrue(?f) -> isEnabled(?t, true) 
+
+
+====================================================================================================
+Rule 18:Natural Language: If a variable has data type 'boolean', then it is a digital variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "boolean") -> DigitalVariable(?v) 
+
+
+====================================================================================================
+Rule 19:Natural Language: If a variable has data type 'integer', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "integer") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 20:Natural Language: If a variable has data type 'long', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "long") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 21:Natural Language: If a variable has data type 'float', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "float") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 22:Natural Language: If a variable has data type 'double', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "double") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 23:Natural Language: If a variable has data type 'string', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "string") -> Data(?v). 
+
+
+====================================================================================================
+Rule 24:Natural Language: If a variable has data type 'array', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "array") -> Data(?v). 
+
+
+====================================================================================================
+Rule 25:Natural Language: If a variable monitors an object, then it is an input.
+SWRL rule:
+Variable(?v) ^ monitors(?v, ?o) -> Input(?v). 
+
+
+
+
+====================================================================================================
+Rule 26:Natural Language: If a variable acts over an object, then it is an output.
+SWRL rule:
+Variable(?v) ^ actsOver(?v, ?o) -> Output(?v). 
+
+
+
+
+====================================================================================================
+Rule 27:Natural Language: If a data item's transmitter identifier equals an actor's identifier, then that actor generates the data.
+SWRL rule:
+Data(?d) ^ hasTransmitter(?d, ?t_id) ^ Actor(?a) ^ hasIdentifier(?a, ?a_id) ^ (?t_id = ?a_id) -> generates(?a, ?d) 
+
+
+====================================================================================================
+Rule 28:Natural Language: If a data item's receiver identifier equals an actor's identifier, then that actor receives the data.
+SWRL rule:
+Data(?d) ^ hasReceiver(?d, ?receiverId) ^ Actor(?a) ^ hasIdentifier(?a, ?receiverId) -> receives(?a, ?d). 
+
+
+
+
+====================================================================================================
+Rule 29:Natural Language: If two agents have the same identifier, then they are the same individual.
+SWRL rule:
+Agent(?a1) ^ Agent(?a2) ^ hasIdentifier(?a1, ?id) ^ hasIdentifier(?a2, ?id) -> SameIndividual(?a1, ?a2) 
+
+
+====================================================================================================
+Rule 30:Natural Language: If two services have the same URI, then they are the same individual.
+SWRL rule:
+Service(?s1) ^ hasURI(?s1, ?uri) ^ Service(?s2) ^ hasURI(?s2, ?uri) -> sameIndividual(?s1, ?s2) 
+
+
+====================================================================================================
+Rule 31:Natural Language: If an agent belongs to architecture layer 1, then it is a Thing.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "1") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 32:Natural Language: If an agent belongs to architecture layer 2, then it is a Device.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "2") -> Device(?a). 
+
+
+====================================================================================================
+Rule 33:Natural Language: If an agent belongs to an architecture layer from 3 to 5 (inclusive), then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, ?layer) ^ swrlb:between(?layer, 3, 5) -> SoftwareResource(?a) 
+
+
+====================================================================================================
+Rule 34:Natural Language: If an agent has the feature 'Thing', then it is a Thing.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Thing") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 35:Natural Language: If an agent has the feature 'Device', then it is a Device.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Device") -> Device(?a) 
+
+
+====================================================================================================
+Rule 36:Natural Language: If an agent has the feature 'Robot', then it is a Robot.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Robot") -> Robot(?a). 
+
+
+====================================================================================================
+Rule 37:Natural Language: If an agent has the feature 'SoftwareResource', then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "SoftwareResource") -> SoftwareResource(?a). 
+
+
+====================================================================================================
+Rule 38:Natural Language: If an agent supports both TCP and OPC UA, then its interoperability degree is High.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, "OPC UA") -> hasInteroperabilityDegree(?a, "High") 
+
+
+====================================================================================================
+Rule 39:Natural Language: If an agent supports TCP and another protocol that is not OPC UA, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "OPC UA") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 40:Natural Language: If an agent supports OPC UA and another protocol that is not TCP, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "OPC UA") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "TCP") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 41:Natural Language: If an agent supports one protocol that is not TCP and a different protocol that is not OPC UA, then its interoperability degree is Low.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, ?p1) ^ differentFrom(?p1, "TCP") ^ supportsProtocol(?a, ?p2) ^ differentFrom(?p2, "OPC UA") -> hasInteroperabilityDegree(?a, "Low") 
+
+
+====================================================================================================
+Rule 42:Natural Language: If a standard concerns content containing 'Thing', then it standardizes every 'Thing'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ Thing(?c) -> Standardizes(?s, ?t). 
+
+
+
+
+====================================================================================================
+Rule 43:Natural Language: If a standard concerns content containing 'Device', then it standardizes every 'Device'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ contains(?c, "Device") -> Standardizes(?s, ?d). 
+
+
+
+
+====================================================================================================
+Rule 44:Natural Language: If a standard concerns content containing 'Robot', then it standardizes every 'Robot'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains(?c, "Robot") -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 45:Natural Language: If a standard concerns content containing 'SoftwareResource', then it standardizes every 'Software Resource'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains('SoftwareResource', ?c) -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 46:Natural Language: If a standard has an empty official resource, an empty DBpedia resource but an  non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 47:Natural Language: If a standard has an empty official resource, an empty DBpedia resource and empty software content, then its embedding capability is None.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:isEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:isEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:isEmpty(?o3) -> hasEmbeddingCapability(?s, "None")  
+
+
+====================================================================================================
+Rule 48:Natural Language: If a standard has an empty official resource and an empty DBpedia resource, but non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 49:Natural Language: If a standard has an empty official resource and empty software content, but a non-empty DBpedia resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasDBpediaResource(?s, ?dbpedia) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 50:Natural Language: If a standard has an empty DBpedia resource and empty software content, but a non-empty official resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 51:Natural Language: If a standard has an empty official resource, but a non-empty DBpedia resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ swrlb:isEmpty(?officialResource) ^ hasDBpediaResource(?s, ?dbpedia) ^ swrlb:isNotEmpty(?dbpedia) ^ hasSoftwareContent(?s, ?software) ^ swrlb:isNotEmpty(?software) -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 52:Natural Language: If a standard has an empty DBpedia resource, but a non-empty official resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ not(hasDBpediaResource(?s, ?dbpedia)) ^ hasOfficialResource(?s, ?official) ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Medium"). 
+
+
+
+
+====================================================================================================
+Rule 53:Natural Language: If a standard has empty software content, but a non-empty official resource and a non-empty DBpedia resource, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) ^ swrlb:notEqual(?o, "") ^ hasDBpediaResource(?s, ?db) ^ swrlb:notEqual(?db, "") -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 54:Natural Language: If a standard has a non-empty official resource, a non-empty DBpedia resource and non-empty software content, then its embedding capability is High.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:notEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:notEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:notEmpty(?o3) -> hasEmbeddingCapability(?s, "High")  
+
+
+====================================================================================================
+Rule 1:Natural Language: If two different states are both connected to the same transition, then both are synchronous states.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ hasConnectedToTransition(?s1, ?t) ^ hasConnectedToTransition(?s2, ?t) ^ differentFrom(?s1, ?s2) -> SynchronousState(?s1) ^ SynchronousState(?s2) 
+
+
+====================================================================================================
+Rule 2:Natural Language: If two different states are both active at the same time, then both are concurrent states.
+SWRL rule:
+State(?s1) ^ isActive(?s1, true) ^ State(?s2) ^ isActive(?s2, true) ^ differentFrom(?s1, ?s2) -> ConcurrentState(?s1) ^ ConcurrentState(?s2) 
+
+
+====================================================================================================
+Rule 3:Natural Language: If a state initializes a sequence and that sequence is a parent (top-level) sequence, then the state is an initial state.
+SWRL rule:
+State(?s) ^ initializesSequence(?s, ?seq) ^ belongsToParentSet(?seq, true) -> InitialState(?s). 
+
+
+
+
+====================================================================================================
+Rule 4:Natural Language: If a state finalizes a sequence and that sequence is a parent sequence, then the state is a final state.
+SWRL rule:
+State(?s) ^ finalizesSequence(?s, ?seq) ^ belongsToSequence(?seq, ?parentSeq) ^ isParentSetElement(?parentSeq, true) -> FinalState(?s) 
+
+
+
+
+====================================================================================================
+Rule 5:Natural Language: If a state is active, then it is the current state.
+SWRL rule:
+State(?s) ^ isActive(?s, true) -> CurrentState(?s). 
+
+
+====================================================================================================
+Rule 6:Natural Language: If a current state has a next state, then that state is a next state.
+SWRL rule:
+CurrentState(?cs) ^ hasNextState(?cs, ?ns) -> NextState(?ns). 
+
+
+
+
+====================================================================================================
+Rule 7:Natural Language: If a sequence is initialized by an initial state and finalized by a different final state, then the sequence is a parent sequence 
+SWRL rule:
+Sequence(?s) ^ initializesSequence(?s, ?i) ^ hasFinalState(?s, ?f) ^ differentFrom(?i, ?f) -> isParentSetElement(?s, true) 
+
+
+
+
+====================================================================================================
+Rule 8:Natural Language: If a sequence is finalized by one state whose next state is the (different) state that initializes the same sequence, then the sequence is a loop.
+SWRL rule:
+Sequence(?s) ^ finalizesSequence(?s, ?f1) ^ hasNextState(?f1, ?n) ^ initializesSequence(?n, ?s) ^ differentFrom(?f1, ?n) -> isLoop(?s) 
+
+
+
+
+====================================================================================================
+Rule 9:Natural Language: If a transition leads from exactly one state to one other state (the source is connected to the transition, the transition to the target, and the target is the source's next state), then it is a one-to-one transition.
+SWRL rule:
+Transition(?t) ^ hasPreviousState(?t, ?source) ^ isConnectedToTransition(?source, ?t) ^ hasNextState(?source, ?target) ^ isConnectedToState(?t, ?target) -> OneToOneTransition(?t) 
+
+
+====================================================================================================
+Rule 10:Natural Language: If one state is connected to a transition that is connected to two different next states, then the transition is a one-to-many transition.
+SWRL rule:
+State(?s) ^ isConnectedToTransition(?s, ?t) ^ hasPreviousState(?t, ?n1) ^ hasPreviousState(?t, ?n2) ^ differentFrom(?n1, ?n2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 11:Natural Language: If two different (source) states are connected to a transition that is connected to one common next state, and each (source) state has the common state as next state, then the transition is a many-to-one transition (a join)
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ connectedToTransition(?s1, ?t) ^ connectedToTransition(?s2, ?t) ^ hasNextState(?t, ?n) ^ hasNextState(?s1, ?n) ^ hasNextState(?s2, ?n) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 12:Natural Language: If two different (source) states are connected to a transition which is connected to two different target states, and each source has both targets as next states, then the transition is a many-to-many transition.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ Transition(?t) ^ connectedTo(?s1, ?t) ^ connectedTo(?s2, ?t) ^ State(?t1) ^ hasNextState(?t, ?t1) ^ State(?t2) ^ hasNextState(?t, ?t2) ^ differentFrom(?t1, ?t2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 13:Natural Language: If a state feeds two different transitions, and each of those transitions is also connected by another, distinct state, then the first state is a resource-shared state.
+SWRL rule:
+State(?s) ^ hasTransition(?s, ?t1) ^ hasTransition(?s, ?t2) ^ differentFrom(?t1, ?t2) ^ isConnectedToState(?t1, ?st1) ^ isConnectedToState(?t2, ?st2) ^ differentFrom(?st1, ?st2) -> Resource_SharedState(?s) 
+
+
+====================================================================================================
+Rule 14:Natural Language: If a function is the state function of a state, then it is a state function.
+SWRL rule:
+State(?s) ^ hasStateFunction(?s, ?f) -> StateFunction(?f) 
+
+
+====================================================================================================
+Rule 15:Natural Language: If a function is the transition function of a transition, then it is a transition function.
+SWRL rule:
+Function(?f) ^ hasTransitionFunction(?f, ?t) -> isTransitionFunction(?f) 
+
+
+====================================================================================================
+Rule 16:Natural Language: If a function calls a service, then it is a request function.
+SWRL rule:
+Function(?f) ^ callsAService(?f, ?s) -> RequestFunction(?f). 
+
+
+
+
+====================================================================================================
+Rule 17:Natural Language: If a transition's transition function returns 'true', then the transition is enabled
+SWRL rule:
+Transition(?t) ^ hasTransitionFunction(?t, ?f) ^ returnTrue(?f) -> isEnabled(?t, true) 
+
+
+====================================================================================================
+Rule 18:Natural Language: If a variable has data type 'boolean', then it is a digital variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "boolean") -> DigitalVariable(?v) 
+
+
+====================================================================================================
+Rule 19:Natural Language: If a variable has data type 'integer', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "integer") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 20:Natural Language: If a variable has data type 'long', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "long") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 21:Natural Language: If a variable has data type 'float', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "float") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 22:Natural Language: If a variable has data type 'double', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "double") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 23:Natural Language: If a variable has data type 'string', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "string") -> Data(?v). 
+
+
+====================================================================================================
+Rule 24:Natural Language: If a variable has data type 'array', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "array") -> Data(?v). 
+
+
+====================================================================================================
+Rule 25:Natural Language: If a variable monitors an object, then it is an input.
+SWRL rule:
+Variable(?v) ^ monitors(?v, ?o) -> Input(?v). 
+
+
+
+
+====================================================================================================
+Rule 26:Natural Language: If a variable acts over an object, then it is an output.
+SWRL rule:
+Variable(?v) ^ actsOver(?v, ?o) -> Output(?v). 
+
+
+
+
+====================================================================================================
+Rule 27:Natural Language: If a data item's transmitter identifier equals an actor's identifier, then that actor generates the data.
+SWRL rule:
+Data(?d) ^ hasTransmitter(?d, ?t_id) ^ Actor(?a) ^ hasIdentifier(?a, ?a_id) ^ (?t_id = ?a_id) -> generates(?a, ?d) 
+
+
+====================================================================================================
+Rule 28:Natural Language: If a data item's receiver identifier equals an actor's identifier, then that actor receives the data.
+SWRL rule:
+Data(?d) ^ hasReceiver(?d, ?receiverId) ^ Actor(?a) ^ hasIdentifier(?a, ?receiverId) -> receives(?a, ?d). 
+
+
+
+
+====================================================================================================
+Rule 29:Natural Language: If two agents have the same identifier, then they are the same individual.
+SWRL rule:
+Agent(?a1) ^ Agent(?a2) ^ hasIdentifier(?a1, ?id) ^ hasIdentifier(?a2, ?id) -> SameIndividual(?a1, ?a2) 
+
+
+====================================================================================================
+Rule 30:Natural Language: If two services have the same URI, then they are the same individual.
+SWRL rule:
+Service(?s1) ^ hasURI(?s1, ?uri) ^ Service(?s2) ^ hasURI(?s2, ?uri) -> sameIndividual(?s1, ?s2) 
+
+
+====================================================================================================
+Rule 31:Natural Language: If an agent belongs to architecture layer 1, then it is a Thing.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "1") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 32:Natural Language: If an agent belongs to architecture layer 2, then it is a Device.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "2") -> Device(?a). 
+
+
+====================================================================================================
+Rule 33:Natural Language: If an agent belongs to an architecture layer from 3 to 5 (inclusive), then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, ?layer) ^ swrlb:between(?layer, 3, 5) -> SoftwareResource(?a) 
+
+
+====================================================================================================
+Rule 34:Natural Language: If an agent has the feature 'Thing', then it is a Thing.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Thing") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 35:Natural Language: If an agent has the feature 'Device', then it is a Device.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Device") -> Device(?a) 
+
+
+====================================================================================================
+Rule 36:Natural Language: If an agent has the feature 'Robot', then it is a Robot.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Robot") -> Robot(?a). 
+
+
+====================================================================================================
+Rule 37:Natural Language: If an agent has the feature 'SoftwareResource', then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "SoftwareResource") -> SoftwareResource(?a). 
+
+
+====================================================================================================
+Rule 38:Natural Language: If an agent supports both TCP and OPC UA, then its interoperability degree is High.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, "OPC UA") -> hasInteroperabilityDegree(?a, "High") 
+
+
+====================================================================================================
+Rule 39:Natural Language: If an agent supports TCP and another protocol that is not OPC UA, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "OPC UA") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 40:Natural Language: If an agent supports OPC UA and another protocol that is not TCP, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "OPC UA") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "TCP") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 41:Natural Language: If an agent supports one protocol that is not TCP and a different protocol that is not OPC UA, then its interoperability degree is Low.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, ?p1) ^ differentFrom(?p1, "TCP") ^ supportsProtocol(?a, ?p2) ^ differentFrom(?p2, "OPC UA") -> hasInteroperabilityDegree(?a, "Low") 
+
+
+====================================================================================================
+Rule 42:Natural Language: If a standard concerns content containing 'Thing', then it standardizes every 'Thing'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ Thing(?c) -> Standardizes(?s, ?t). 
+
+
+
+
+====================================================================================================
+Rule 43:Natural Language: If a standard concerns content containing 'Device', then it standardizes every 'Device'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ contains(?c, "Device") -> Standardizes(?s, ?d). 
+
+
+
+
+====================================================================================================
+Rule 44:Natural Language: If a standard concerns content containing 'Robot', then it standardizes every 'Robot'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains(?c, "Robot") -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 45:Natural Language: If a standard concerns content containing 'SoftwareResource', then it standardizes every 'Software Resource'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains('SoftwareResource', ?c) -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 46:Natural Language: If a standard has an empty official resource, an empty DBpedia resource but an  non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 47:Natural Language: If a standard has an empty official resource, an empty DBpedia resource and empty software content, then its embedding capability is None.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:isEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:isEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:isEmpty(?o3) -> hasEmbeddingCapability(?s, "None")  
+
+
+====================================================================================================
+Rule 48:Natural Language: If a standard has an empty official resource and an empty DBpedia resource, but non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 49:Natural Language: If a standard has an empty official resource and empty software content, but a non-empty DBpedia resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasDBpediaResource(?s, ?dbpedia) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 50:Natural Language: If a standard has an empty DBpedia resource and empty software content, but a non-empty official resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 51:Natural Language: If a standard has an empty official resource, but a non-empty DBpedia resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ swrlb:isEmpty(?officialResource) ^ hasDBpediaResource(?s, ?dbpedia) ^ swrlb:isNotEmpty(?dbpedia) ^ hasSoftwareContent(?s, ?software) ^ swrlb:isNotEmpty(?software) -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 52:Natural Language: If a standard has an empty DBpedia resource, but a non-empty official resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ not(hasDBpediaResource(?s, ?dbpedia)) ^ hasOfficialResource(?s, ?official) ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Medium"). 
+
+
+
+
+====================================================================================================
+Rule 53:Natural Language: If a standard has empty software content, but a non-empty official resource and a non-empty DBpedia resource, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) ^ swrlb:notEqual(?o, "") ^ hasDBpediaResource(?s, ?db) ^ swrlb:notEqual(?db, "") -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 54:Natural Language: If a standard has a non-empty official resource, a non-empty DBpedia resource and non-empty software content, then its embedding capability is High.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:notEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:notEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:notEmpty(?o3) -> hasEmbeddingCapability(?s, "High")  
+
+
+====================================================================================================
+Rule 1:Natural Language: If two different states are both connected to the same transition, then both are synchronous states.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ hasConnectedToTransition(?s1, ?t) ^ hasConnectedToTransition(?s2, ?t) ^ differentFrom(?s1, ?s2) -> SynchronousState(?s1) ^ SynchronousState(?s2) 
+
+
+====================================================================================================
+Rule 2:Natural Language: If two different states are both active at the same time, then both are concurrent states.
+SWRL rule:
+State(?s1) ^ isActive(?s1, true) ^ State(?s2) ^ isActive(?s2, true) ^ differentFrom(?s1, ?s2) -> ConcurrentState(?s1) ^ ConcurrentState(?s2) 
+
+
+====================================================================================================
+Rule 3:Natural Language: If a state initializes a sequence and that sequence is a parent (top-level) sequence, then the state is an initial state.
+SWRL rule:
+State(?s) ^ initializesSequence(?s, ?seq) ^ belongsToParentSet(?seq, true) -> InitialState(?s). 
+
+
+
+
+====================================================================================================
+Rule 4:Natural Language: If a state finalizes a sequence and that sequence is a parent sequence, then the state is a final state.
+SWRL rule:
+State(?s) ^ finalizesSequence(?s, ?seq) ^ belongsToSequence(?seq, ?parentSeq) ^ isParentSetElement(?parentSeq, true) -> FinalState(?s) 
+
+
+
+
+====================================================================================================
+Rule 5:Natural Language: If a state is active, then it is the current state.
+SWRL rule:
+State(?s) ^ isActive(?s, true) -> CurrentState(?s). 
+
+
+====================================================================================================
+Rule 6:Natural Language: If a current state has a next state, then that state is a next state.
+SWRL rule:
+CurrentState(?cs) ^ hasNextState(?cs, ?ns) -> NextState(?ns). 
+
+
+
+
+====================================================================================================
+Rule 7:Natural Language: If a sequence is initialized by an initial state and finalized by a different final state, then the sequence is a parent sequence 
+SWRL rule:
+Sequence(?s) ^ initializesSequence(?s, ?i) ^ hasFinalState(?s, ?f) ^ differentFrom(?i, ?f) -> isParentSetElement(?s, true) 
+
+
+
+
+====================================================================================================
+Rule 8:Natural Language: If a sequence is finalized by one state whose next state is the (different) state that initializes the same sequence, then the sequence is a loop.
+SWRL rule:
+Sequence(?s) ^ finalizesSequence(?s, ?f1) ^ hasNextState(?f1, ?n) ^ initializesSequence(?n, ?s) ^ differentFrom(?f1, ?n) -> isLoop(?s) 
+
+
+
+
+====================================================================================================
+Rule 9:Natural Language: If a transition leads from exactly one state to one other state (the source is connected to the transition, the transition to the target, and the target is the source's next state), then it is a one-to-one transition.
+SWRL rule:
+Transition(?t) ^ hasPreviousState(?t, ?source) ^ isConnectedToTransition(?source, ?t) ^ hasNextState(?source, ?target) ^ isConnectedToState(?t, ?target) -> OneToOneTransition(?t) 
+
+
+====================================================================================================
+Rule 10:Natural Language: If one state is connected to a transition that is connected to two different next states, then the transition is a one-to-many transition.
+SWRL rule:
+State(?s) ^ isConnectedToTransition(?s, ?t) ^ hasPreviousState(?t, ?n1) ^ hasPreviousState(?t, ?n2) ^ differentFrom(?n1, ?n2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 11:Natural Language: If two different (source) states are connected to a transition that is connected to one common next state, and each (source) state has the common state as next state, then the transition is a many-to-one transition (a join)
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ connectedToTransition(?s1, ?t) ^ connectedToTransition(?s2, ?t) ^ hasNextState(?t, ?n) ^ hasNextState(?s1, ?n) ^ hasNextState(?s2, ?n) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 12:Natural Language: If two different (source) states are connected to a transition which is connected to two different target states, and each source has both targets as next states, then the transition is a many-to-many transition.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ Transition(?t) ^ connectedTo(?s1, ?t) ^ connectedTo(?s2, ?t) ^ State(?t1) ^ hasNextState(?t, ?t1) ^ State(?t2) ^ hasNextState(?t, ?t2) ^ differentFrom(?t1, ?t2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 13:Natural Language: If a state feeds two different transitions, and each of those transitions is also connected by another, distinct state, then the first state is a resource-shared state.
+SWRL rule:
+State(?s) ^ hasTransition(?s, ?t1) ^ hasTransition(?s, ?t2) ^ differentFrom(?t1, ?t2) ^ isConnectedToState(?t1, ?st1) ^ isConnectedToState(?t2, ?st2) ^ differentFrom(?st1, ?st2) -> Resource_SharedState(?s) 
+
+
+====================================================================================================
+Rule 14:Natural Language: If a function is the state function of a state, then it is a state function.
+SWRL rule:
+State(?s) ^ hasStateFunction(?s, ?f) -> StateFunction(?f) 
+
+
+====================================================================================================
+Rule 15:Natural Language: If a function is the transition function of a transition, then it is a transition function.
+SWRL rule:
+Function(?f) ^ hasTransitionFunction(?f, ?t) -> isTransitionFunction(?f) 
+
+
+====================================================================================================
+Rule 16:Natural Language: If a function calls a service, then it is a request function.
+SWRL rule:
+Function(?f) ^ callsAService(?f, ?s) -> RequestFunction(?f). 
+
+
+
+
+====================================================================================================
+Rule 17:Natural Language: If a transition's transition function returns 'true', then the transition is enabled
+SWRL rule:
+Transition(?t) ^ hasTransitionFunction(?t, ?f) ^ returnTrue(?f) -> isEnabled(?t, true) 
+
+
+====================================================================================================
+Rule 18:Natural Language: If a variable has data type 'boolean', then it is a digital variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "boolean") -> DigitalVariable(?v) 
+
+
+====================================================================================================
+Rule 19:Natural Language: If a variable has data type 'integer', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "integer") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 20:Natural Language: If a variable has data type 'long', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "long") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 21:Natural Language: If a variable has data type 'float', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "float") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 22:Natural Language: If a variable has data type 'double', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "double") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 23:Natural Language: If a variable has data type 'string', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "string") -> Data(?v). 
+
+
+====================================================================================================
+Rule 24:Natural Language: If a variable has data type 'array', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "array") -> Data(?v). 
+
+
+====================================================================================================
+Rule 25:Natural Language: If a variable monitors an object, then it is an input.
+SWRL rule:
+Variable(?v) ^ monitors(?v, ?o) -> Input(?v). 
+
+
+
+
+====================================================================================================
+Rule 26:Natural Language: If a variable acts over an object, then it is an output.
+SWRL rule:
+Variable(?v) ^ actsOver(?v, ?o) -> Output(?v). 
+
+
+
+
+====================================================================================================
+Rule 27:Natural Language: If a data item's transmitter identifier equals an actor's identifier, then that actor generates the data.
+SWRL rule:
+Data(?d) ^ hasTransmitter(?d, ?t_id) ^ Actor(?a) ^ hasIdentifier(?a, ?a_id) ^ (?t_id = ?a_id) -> generates(?a, ?d) 
+
+
+====================================================================================================
+Rule 28:Natural Language: If a data item's receiver identifier equals an actor's identifier, then that actor receives the data.
+SWRL rule:
+Data(?d) ^ hasReceiver(?d, ?receiverId) ^ Actor(?a) ^ hasIdentifier(?a, ?receiverId) -> receives(?a, ?d). 
+
+
+
+
+====================================================================================================
+Rule 29:Natural Language: If two agents have the same identifier, then they are the same individual.
+SWRL rule:
+Agent(?a1) ^ Agent(?a2) ^ hasIdentifier(?a1, ?id) ^ hasIdentifier(?a2, ?id) -> SameIndividual(?a1, ?a2) 
+
+
+====================================================================================================
+Rule 30:Natural Language: If two services have the same URI, then they are the same individual.
+SWRL rule:
+Service(?s1) ^ hasURI(?s1, ?uri) ^ Service(?s2) ^ hasURI(?s2, ?uri) -> sameIndividual(?s1, ?s2) 
+
+
+====================================================================================================
+Rule 31:Natural Language: If an agent belongs to architecture layer 1, then it is a Thing.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "1") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 32:Natural Language: If an agent belongs to architecture layer 2, then it is a Device.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "2") -> Device(?a). 
+
+
+====================================================================================================
+Rule 33:Natural Language: If an agent belongs to an architecture layer from 3 to 5 (inclusive), then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, ?layer) ^ swrlb:between(?layer, 3, 5) -> SoftwareResource(?a) 
+
+
+====================================================================================================
+Rule 34:Natural Language: If an agent has the feature 'Thing', then it is a Thing.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Thing") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 35:Natural Language: If an agent has the feature 'Device', then it is a Device.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Device") -> Device(?a) 
+
+
+====================================================================================================
+Rule 36:Natural Language: If an agent has the feature 'Robot', then it is a Robot.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Robot") -> Robot(?a). 
+
+
+====================================================================================================
+Rule 37:Natural Language: If an agent has the feature 'SoftwareResource', then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "SoftwareResource") -> SoftwareResource(?a). 
+
+
+====================================================================================================
+Rule 38:Natural Language: If an agent supports both TCP and OPC UA, then its interoperability degree is High.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, "OPC UA") -> hasInteroperabilityDegree(?a, "High") 
+
+
+====================================================================================================
+Rule 39:Natural Language: If an agent supports TCP and another protocol that is not OPC UA, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "OPC UA") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 40:Natural Language: If an agent supports OPC UA and another protocol that is not TCP, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "OPC UA") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "TCP") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 41:Natural Language: If an agent supports one protocol that is not TCP and a different protocol that is not OPC UA, then its interoperability degree is Low.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, ?p1) ^ differentFrom(?p1, "TCP") ^ supportsProtocol(?a, ?p2) ^ differentFrom(?p2, "OPC UA") -> hasInteroperabilityDegree(?a, "Low") 
+
+
+====================================================================================================
+Rule 42:Natural Language: If a standard concerns content containing 'Thing', then it standardizes every 'Thing'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ Thing(?c) -> Standardizes(?s, ?t). 
+
+
+
+
+====================================================================================================
+Rule 43:Natural Language: If a standard concerns content containing 'Device', then it standardizes every 'Device'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ contains(?c, "Device") -> Standardizes(?s, ?d). 
+
+
+
+
+====================================================================================================
+Rule 44:Natural Language: If a standard concerns content containing 'Robot', then it standardizes every 'Robot'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains(?c, "Robot") -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 45:Natural Language: If a standard concerns content containing 'SoftwareResource', then it standardizes every 'Software Resource'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains('SoftwareResource', ?c) -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 46:Natural Language: If a standard has an empty official resource, an empty DBpedia resource but an  non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 47:Natural Language: If a standard has an empty official resource, an empty DBpedia resource and empty software content, then its embedding capability is None.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:isEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:isEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:isEmpty(?o3) -> hasEmbeddingCapability(?s, "None")  
+
+
+====================================================================================================
+Rule 48:Natural Language: If a standard has an empty official resource and an empty DBpedia resource, but non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 49:Natural Language: If a standard has an empty official resource and empty software content, but a non-empty DBpedia resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasDBpediaResource(?s, ?dbpedia) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 50:Natural Language: If a standard has an empty DBpedia resource and empty software content, but a non-empty official resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 51:Natural Language: If a standard has an empty official resource, but a non-empty DBpedia resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ swrlb:isEmpty(?officialResource) ^ hasDBpediaResource(?s, ?dbpedia) ^ swrlb:isNotEmpty(?dbpedia) ^ hasSoftwareContent(?s, ?software) ^ swrlb:isNotEmpty(?software) -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 52:Natural Language: If a standard has an empty DBpedia resource, but a non-empty official resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ not(hasDBpediaResource(?s, ?dbpedia)) ^ hasOfficialResource(?s, ?official) ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Medium"). 
+
+
+
+
+====================================================================================================
+Rule 53:Natural Language: If a standard has empty software content, but a non-empty official resource and a non-empty DBpedia resource, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) ^ swrlb:notEqual(?o, "") ^ hasDBpediaResource(?s, ?db) ^ swrlb:notEqual(?db, "") -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 54:Natural Language: If a standard has a non-empty official resource, a non-empty DBpedia resource and non-empty software content, then its embedding capability is High.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:notEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:notEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:notEmpty(?o3) -> hasEmbeddingCapability(?s, "High")  
+
+
+====================================================================================================
+Rule 1:Natural Language: If two different states are both connected to the same transition, then both are synchronous states.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ hasConnectedToTransition(?s1, ?t) ^ hasConnectedToTransition(?s2, ?t) ^ differentFrom(?s1, ?s2) -> SynchronousState(?s1) ^ SynchronousState(?s2) 
+
+
+====================================================================================================
+Rule 2:Natural Language: If two different states are both active at the same time, then both are concurrent states.
+SWRL rule:
+State(?s1) ^ isActive(?s1, true) ^ State(?s2) ^ isActive(?s2, true) ^ differentFrom(?s1, ?s2) -> ConcurrentState(?s1) ^ ConcurrentState(?s2) 
+
+
+====================================================================================================
+Rule 3:Natural Language: If a state initializes a sequence and that sequence is a parent (top-level) sequence, then the state is an initial state.
+SWRL rule:
+State(?s) ^ initializesSequence(?s, ?seq) ^ belongsToParentSet(?seq, true) -> InitialState(?s). 
+
+
+
+
+====================================================================================================
+Rule 4:Natural Language: If a state finalizes a sequence and that sequence is a parent sequence, then the state is a final state.
+SWRL rule:
+State(?s) ^ finalizesSequence(?s, ?seq) ^ belongsToSequence(?seq, ?parentSeq) ^ isParentSetElement(?parentSeq, true) -> FinalState(?s) 
+
+
+
+
+====================================================================================================
+Rule 5:Natural Language: If a state is active, then it is the current state.
+SWRL rule:
+State(?s) ^ isActive(?s, true) -> CurrentState(?s). 
+
+
+====================================================================================================
+Rule 6:Natural Language: If a current state has a next state, then that state is a next state.
+SWRL rule:
+CurrentState(?cs) ^ hasNextState(?cs, ?ns) -> NextState(?ns). 
+
+
+
+
+====================================================================================================
+Rule 7:Natural Language: If a sequence is initialized by an initial state and finalized by a different final state, then the sequence is a parent sequence 
+SWRL rule:
+Sequence(?s) ^ initializesSequence(?s, ?i) ^ hasFinalState(?s, ?f) ^ differentFrom(?i, ?f) -> isParentSetElement(?s, true) 
+
+
+
+
+====================================================================================================
+Rule 8:Natural Language: If a sequence is finalized by one state whose next state is the (different) state that initializes the same sequence, then the sequence is a loop.
+SWRL rule:
+Sequence(?s) ^ finalizesSequence(?s, ?f1) ^ hasNextState(?f1, ?n) ^ initializesSequence(?n, ?s) ^ differentFrom(?f1, ?n) -> isLoop(?s) 
+
+
+
+
+====================================================================================================
+Rule 9:Natural Language: If a transition leads from exactly one state to one other state (the source is connected to the transition, the transition to the target, and the target is the source's next state), then it is a one-to-one transition.
+SWRL rule:
+Transition(?t) ^ hasPreviousState(?t, ?source) ^ isConnectedToTransition(?source, ?t) ^ hasNextState(?source, ?target) ^ isConnectedToState(?t, ?target) -> OneToOneTransition(?t) 
+
+
+====================================================================================================
+Rule 10:Natural Language: If one state is connected to a transition that is connected to two different next states, then the transition is a one-to-many transition.
+SWRL rule:
+State(?s) ^ isConnectedToTransition(?s, ?t) ^ hasPreviousState(?t, ?n1) ^ hasPreviousState(?t, ?n2) ^ differentFrom(?n1, ?n2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 11:Natural Language: If two different (source) states are connected to a transition that is connected to one common next state, and each (source) state has the common state as next state, then the transition is a many-to-one transition (a join)
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ connectedToTransition(?s1, ?t) ^ connectedToTransition(?s2, ?t) ^ hasNextState(?t, ?n) ^ hasNextState(?s1, ?n) ^ hasNextState(?s2, ?n) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 12:Natural Language: If two different (source) states are connected to a transition which is connected to two different target states, and each source has both targets as next states, then the transition is a many-to-many transition.
+SWRL rule:
+State(?s1) ^ State(?s2) ^ differentFrom(?s1, ?s2) ^ Transition(?t) ^ connectedTo(?s1, ?t) ^ connectedTo(?s2, ?t) ^ State(?t1) ^ hasNextState(?t, ?t1) ^ State(?t2) ^ hasNextState(?t, ?t2) ^ differentFrom(?t1, ?t2) -> OneToManyTransition(?t) 
+
+
+====================================================================================================
+Rule 13:Natural Language: If a state feeds two different transitions, and each of those transitions is also connected by another, distinct state, then the first state is a resource-shared state.
+SWRL rule:
+State(?s) ^ hasTransition(?s, ?t1) ^ hasTransition(?s, ?t2) ^ differentFrom(?t1, ?t2) ^ isConnectedToState(?t1, ?st1) ^ isConnectedToState(?t2, ?st2) ^ differentFrom(?st1, ?st2) -> Resource_SharedState(?s) 
+
+
+====================================================================================================
+Rule 14:Natural Language: If a function is the state function of a state, then it is a state function.
+SWRL rule:
+State(?s) ^ hasStateFunction(?s, ?f) -> StateFunction(?f) 
+
+
+====================================================================================================
+Rule 15:Natural Language: If a function is the transition function of a transition, then it is a transition function.
+SWRL rule:
+Function(?f) ^ hasTransitionFunction(?f, ?t) -> isTransitionFunction(?f) 
+
+
+====================================================================================================
+Rule 16:Natural Language: If a function calls a service, then it is a request function.
+SWRL rule:
+Function(?f) ^ callsAService(?f, ?s) -> RequestFunction(?f). 
+
+
+
+
+====================================================================================================
+Rule 17:Natural Language: If a transition's transition function returns 'true', then the transition is enabled
+SWRL rule:
+Transition(?t) ^ hasTransitionFunction(?t, ?f) ^ returnTrue(?f) -> isEnabled(?t, true) 
+
+
+====================================================================================================
+Rule 18:Natural Language: If a variable has data type 'boolean', then it is a digital variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "boolean") -> DigitalVariable(?v) 
+
+
+====================================================================================================
+Rule 19:Natural Language: If a variable has data type 'integer', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "integer") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 20:Natural Language: If a variable has data type 'long', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "long") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 21:Natural Language: If a variable has data type 'float', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "float") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 22:Natural Language: If a variable has data type 'double', then it is an analog variable.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "double") -> AnalogVariable(?v). 
+
+
+====================================================================================================
+Rule 23:Natural Language: If a variable has data type 'string', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "string") -> Data(?v). 
+
+
+====================================================================================================
+Rule 24:Natural Language: If a variable has data type 'array', then it is data.
+SWRL rule:
+Variable(?v) ^ hasDataType(?v, "array") -> Data(?v). 
+
+
+====================================================================================================
+Rule 25:Natural Language: If a variable monitors an object, then it is an input.
+SWRL rule:
+Variable(?v) ^ monitors(?v, ?o) -> Input(?v). 
+
+
+
+
+====================================================================================================
+Rule 26:Natural Language: If a variable acts over an object, then it is an output.
+SWRL rule:
+Variable(?v) ^ actsOver(?v, ?o) -> Output(?v). 
+
+
+
+
+====================================================================================================
+Rule 27:Natural Language: If a data item's transmitter identifier equals an actor's identifier, then that actor generates the data.
+SWRL rule:
+Data(?d) ^ hasTransmitter(?d, ?t_id) ^ Actor(?a) ^ hasIdentifier(?a, ?a_id) ^ (?t_id = ?a_id) -> generates(?a, ?d) 
+
+
+====================================================================================================
+Rule 28:Natural Language: If a data item's receiver identifier equals an actor's identifier, then that actor receives the data.
+SWRL rule:
+Data(?d) ^ hasReceiver(?d, ?receiverId) ^ Actor(?a) ^ hasIdentifier(?a, ?receiverId) -> receives(?a, ?d). 
+
+
+
+
+====================================================================================================
+Rule 29:Natural Language: If two agents have the same identifier, then they are the same individual.
+SWRL rule:
+Agent(?a1) ^ Agent(?a2) ^ hasIdentifier(?a1, ?id) ^ hasIdentifier(?a2, ?id) -> SameIndividual(?a1, ?a2) 
+
+
+====================================================================================================
+Rule 30:Natural Language: If two services have the same URI, then they are the same individual.
+SWRL rule:
+Service(?s1) ^ hasURI(?s1, ?uri) ^ Service(?s2) ^ hasURI(?s2, ?uri) -> sameIndividual(?s1, ?s2) 
+
+
+====================================================================================================
+Rule 31:Natural Language: If an agent belongs to architecture layer 1, then it is a Thing.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "1") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 32:Natural Language: If an agent belongs to architecture layer 2, then it is a Device.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, "2") -> Device(?a). 
+
+
+====================================================================================================
+Rule 33:Natural Language: If an agent belongs to an architecture layer from 3 to 5 (inclusive), then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ belongsToArchitectureLayer(?a, ?layer) ^ swrlb:between(?layer, 3, 5) -> SoftwareResource(?a) 
+
+
+====================================================================================================
+Rule 34:Natural Language: If an agent has the feature 'Thing', then it is a Thing.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Thing") -> Thing(?a) 
+
+
+====================================================================================================
+Rule 35:Natural Language: If an agent has the feature 'Device', then it is a Device.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Device") -> Device(?a) 
+
+
+====================================================================================================
+Rule 36:Natural Language: If an agent has the feature 'Robot', then it is a Robot.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "Robot") -> Robot(?a). 
+
+
+====================================================================================================
+Rule 37:Natural Language: If an agent has the feature 'SoftwareResource', then it is a Software Resource.
+SWRL rule:
+Agent(?a) ^ hasFeature(?a, "SoftwareResource") -> SoftwareResource(?a). 
+
+
+====================================================================================================
+Rule 38:Natural Language: If an agent supports both TCP and OPC UA, then its interoperability degree is High.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, "OPC UA") -> hasInteroperabilityDegree(?a, "High") 
+
+
+====================================================================================================
+Rule 39:Natural Language: If an agent supports TCP and another protocol that is not OPC UA, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "TCP") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "OPC UA") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 40:Natural Language: If an agent supports OPC UA and another protocol that is not TCP, then its interoperability degree is Medium.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, "OPC UA") ^ supportsProtocol(?a, ?p) ^ differentFrom(?p, "TCP") -> hasInteroperabilityDegree(?a, "Medium") 
+
+
+====================================================================================================
+Rule 41:Natural Language: If an agent supports one protocol that is not TCP and a different protocol that is not OPC UA, then its interoperability degree is Low.
+SWRL rule:
+Agent(?a) ^ supportsProtocol(?a, ?p1) ^ differentFrom(?p1, "TCP") ^ supportsProtocol(?a, ?p2) ^ differentFrom(?p2, "OPC UA") -> hasInteroperabilityDegree(?a, "Low") 
+
+
+====================================================================================================
+Rule 42:Natural Language: If a standard concerns content containing 'Thing', then it standardizes every 'Thing'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ Thing(?c) -> Standardizes(?s, ?t). 
+
+
+
+
+====================================================================================================
+Rule 43:Natural Language: If a standard concerns content containing 'Device', then it standardizes every 'Device'.
+SWRL rule:
+Standard(?s) ^ hasConcern(?s, ?c) ^ contains(?c, "Device") -> Standardizes(?s, ?d). 
+
+
+
+
+====================================================================================================
+Rule 44:Natural Language: If a standard concerns content containing 'Robot', then it standardizes every 'Robot'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains(?c, "Robot") -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 45:Natural Language: If a standard concerns content containing 'SoftwareResource', then it standardizes every 'Software Resource'.
+SWRL rule:
+Standard(?s) ^ hasContent(?s, ?c) ^ contains('SoftwareResource', ?c) -> Standardizes(?s, ?r). 
+
+
+
+
+====================================================================================================
+Rule 46:Natural Language: If a standard has an empty official resource, an empty DBpedia resource but an  non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 47:Natural Language: If a standard has an empty official resource, an empty DBpedia resource and empty software content, then its embedding capability is None.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:isEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:isEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:isEmpty(?o3) -> hasEmbeddingCapability(?s, "None")  
+
+
+====================================================================================================
+Rule 48:Natural Language: If a standard has an empty official resource and an empty DBpedia resource, but non-empty software content, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Low"). 
+
+
+
+
+====================================================================================================
+Rule 49:Natural Language: If a standard has an empty official resource and empty software content, but a non-empty DBpedia resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasDBpediaResource(?s, ?dbpedia) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 50:Natural Language: If a standard has an empty DBpedia resource and empty software content, but a non-empty official resource, then its embedding capability is Low.
+SWRL rule:
+Standard(?s) ^ hasDBpediaResource(?s, "") ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) -> hasEmbeddingCapability(?s, "Low") 
+
+
+====================================================================================================
+Rule 51:Natural Language: If a standard has an empty official resource, but a non-empty DBpedia resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ swrlb:isEmpty(?officialResource) ^ hasDBpediaResource(?s, ?dbpedia) ^ swrlb:isNotEmpty(?dbpedia) ^ hasSoftwareContent(?s, ?software) ^ swrlb:isNotEmpty(?software) -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 52:Natural Language: If a standard has an empty DBpedia resource, but a non-empty official resource and non-empty software content, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ not(hasDBpediaResource(?s, ?dbpedia)) ^ hasOfficialResource(?s, ?official) ^ hasSoftwareContent(?s, ?content) -> hasEmbeddingCapability(?s, "Medium"). 
+
+
+
+
+====================================================================================================
+Rule 53:Natural Language: If a standard has empty software content, but a non-empty official resource and a non-empty DBpedia resource, then its embedding capability is Medium.
+SWRL rule:
+Standard(?s) ^ hasSoftwareContent(?s, "") ^ hasOfficialResource(?s, ?o) ^ swrlb:notEqual(?o, "") ^ hasDBpediaResource(?s, ?db) ^ swrlb:notEqual(?db, "") -> hasEmbeddingCapability(?s, "Medium") 
+
+
+====================================================================================================
+Rule 54:Natural Language: If a standard has a non-empty official resource, a non-empty DBpedia resource and non-empty software content, then its embedding capability is High.
+SWRL rule:
+Standard(?s) ^ hasOfficialResource(?s, ?o1) ^ swrlb:notEmpty(?o1) ^ hasDBpediaResource(?s, ?o2) ^ swrlb:notEmpty(?o2) ^ hasSoftwareContent(?s, ?o3) ^ swrlb:notEmpty(?o3) -> hasEmbeddingCapability(?s, "High")  
+
+
+====================================================================================================

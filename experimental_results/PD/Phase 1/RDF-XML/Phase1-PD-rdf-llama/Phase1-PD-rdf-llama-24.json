@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "Here is the final SWRL rule:\n\nPatient(?p) ^ PD_Patient(?p) ^ hasFallingEventObservation(?p, ?o) ^ Observation(?o) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n)\n\nNote: I assumed that `hasFallingEventObservation` is an object property that relates a patient to a falling event observation. If this is not the case, please let me know and I will adjust the rule accordingly.",
+              "content": "Here is the final SWRL rule:\n\nPatientWithParkinsonDisease(?p) ^ hasFallingEventObservation(?p, ?o) ^ hasObservation(?o, ?obsAfterDosing) ^ swrlb:equivalent(?obsAfterDosing, true) -> NotifyDoctor(?p, ?o)",
               "id": "run--019e0c83-2200-7440-afaf-a58ba6fe20b2-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "Here is the final SWRL rule:\n\nPatient(?p) ^ PD_Patient(?p) ^ hasFallingEventObservation(?p, ?o) ^ Observation(?o) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n)\n\nNote: I assumed that `hasFallingEventObservation` is an object property that relates a patient to a falling event observation. If this is not the case, please let me know and I will adjust the rule accordingly.",
+          "text": "Here is the final SWRL rule:\n\nPatientWithParkinsonDisease(?p) ^ hasFallingEventObservation(?p, ?o) ^ hasObservation(?o, ?obsAfterDosing) ^ swrlb:equivalent(?obsAfterDosing, true) -> NotifyDoctor(?p, ?o)",
           "type": "ChatGeneration"
         }
       ]

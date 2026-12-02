@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "Here is the final SWRL rule:\n\nPatient(?p) ^ hasParkinsonDisease(?p, true) ^ PDpatientFallingEventObservation(?o) ^ onto:obsAfterDosing(?o, true) -> onto:sendNotification(?n, true)\n\nNote that I've followed the guidelines to create variables for each concept and property mentioned in the rule.",
+              "content": "Here is the final SWRL rule:\n\nPatient(?p) ^ hasParkinsonDisease(?p, true) ^ PD_Patient(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasFeatureOfInterest(?o, ?f) ^ RecognizedEvent(?f) ^ onto:ReceiveDose(?p, ?d) ^ swrlb:greaterThan(?d, ?o) ^ onto:NotifyDoctor(?n) -> onto:sendNotification(?n, true)",
               "id": "run--019e1830-5bfa-7610-ab2e-a6495db9e2e3-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "Here is the final SWRL rule:\n\nPatient(?p) ^ hasParkinsonDisease(?p, true) ^ PDpatientFallingEventObservation(?o) ^ onto:obsAfterDosing(?o, true) -> onto:sendNotification(?n, true)\n\nNote that I've followed the guidelines to create variables for each concept and property mentioned in the rule.",
+          "text": "Here is the final SWRL rule:\n\nPatient(?p) ^ hasParkinsonDisease(?p, true) ^ PD_Patient(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasFeatureOfInterest(?o, ?f) ^ RecognizedEvent(?f) ^ onto:ReceiveDose(?p, ?d) ^ swrlb:greaterThan(?d, ?o) ^ onto:NotifyDoctor(?n) -> onto:sendNotification(?n, true)",
           "type": "ChatGeneration"
         }
       ]

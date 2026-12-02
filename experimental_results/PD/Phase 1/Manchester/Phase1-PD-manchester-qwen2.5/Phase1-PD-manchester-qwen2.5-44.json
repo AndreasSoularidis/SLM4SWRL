@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "```swrl\nonto:PD_Patient(?p) ^ onto:hasPersonalHealthRecord(?p, ?phr) ^ onto:PDpatientFalllingEventObservation(?fallingEvent) ^ sosa:resultTime(?fallingEvent, ?time) ^ onto:obsAfterDosing(?fallingEvent, true) -> onto:sendNotification(?alertingNotification, true)\n```\n\nExplanation:\n- `onto:PD_Patient(?p)` ensures that the patient is a PD patient.\n- `onto:hasPersonalHealthRecord(?p, ?phr)` ensures that the patient has a personal health record.\n- `onto:PDpatientFalllingEventObservation(?fallingEvent)` represents the falling event observation for the PD patient.\n- `sosa:resultTime(?fallingEvent, ?time)` indicates when the falling event occurred.\n- `onto:obsAfterDosing(?fallingEvent, true)` ensures that the observation happened 30 minutes after dosing.\n- `onto:sendNotification(?alertingNotification, true)` sends a notification alert to the doctor.",
+              "content": "onto:PD_Patient(?p) ^ sosa:hasFeatureOfInterest(?p, ?event) ^ PDpatientFalllingEventObservation(?event) ^ sosa:resultTime(?event, ?time) ^ onto:DailyDosagePlan(?plan) ^ onto:hasDosageTime(?plan, ?dosageTime) ^ swrlb:greaterThan(?time, ?dosageTime) ^ onto:recordBelongsToPatient(?event, ?p) -> onto:sendNotification(?alert, true) ^ onto:AlertingNotification(?alert) ^ core:ActuatingFunction(?alert)",
               "id": "run--019e3bd8-8ca2-7493-93b0-7f40bc0b1981-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "```swrl\nonto:PD_Patient(?p) ^ onto:hasPersonalHealthRecord(?p, ?phr) ^ onto:PDpatientFalllingEventObservation(?fallingEvent) ^ sosa:resultTime(?fallingEvent, ?time) ^ onto:obsAfterDosing(?fallingEvent, true) -> onto:sendNotification(?alertingNotification, true)\n```\n\nExplanation:\n- `onto:PD_Patient(?p)` ensures that the patient is a PD patient.\n- `onto:hasPersonalHealthRecord(?p, ?phr)` ensures that the patient has a personal health record.\n- `onto:PDpatientFalllingEventObservation(?fallingEvent)` represents the falling event observation for the PD patient.\n- `sosa:resultTime(?fallingEvent, ?time)` indicates when the falling event occurred.\n- `onto:obsAfterDosing(?fallingEvent, true)` ensures that the observation happened 30 minutes after dosing.\n- `onto:sendNotification(?alertingNotification, true)` sends a notification alert to the doctor.",
+          "text": "onto:PD_Patient(?p) ^ sosa:hasFeatureOfInterest(?p, ?event) ^ PDpatientFalllingEventObservation(?event) ^ sosa:resultTime(?event, ?time) ^ onto:DailyDosagePlan(?plan) ^ onto:hasDosageTime(?plan, ?dosageTime) ^ swrlb:greaterThan(?time, ?dosageTime) ^ onto:recordBelongsToPatient(?event, ?p) -> onto:sendNotification(?alert, true) ^ onto:AlertingNotification(?alert) ^ core:ActuatingFunction(?alert)",
           "type": "ChatGeneration"
         }
       ]

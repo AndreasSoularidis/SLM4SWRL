@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "Here is the final SWRL rule:\n\nPatient(?p) ^ hasParkinsonDisease(?p, true) ^ PDpatientFalllingEventObservation(?o) ^ RecognizedEvent(?o) ^ hasTime(?o, ?t) ^ DosageTime(?d) ^ swrlb:greaterThan(?t, ?d, 30) -> NotifyDoctor(?n)",
+              "content": "Here is the final SWRL rule:\n\nPatientWithParkinsonDisease(?p) ^ hasFallingEventObservation(?p, ?o) ^ hasObservation(?o, ?obsAfterDosing) ^ swrlb:equivalent(?obsAfterDosing, true) -> NotifyDoctor(?p, ?o)",
               "id": "run--019e0cc7-49bb-7812-9b4b-aca6ea599d5f-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "Here is the final SWRL rule:\n\nPatient(?p) ^ hasParkinsonDisease(?p, true) ^ PDpatientFalllingEventObservation(?o) ^ RecognizedEvent(?o) ^ hasTime(?o, ?t) ^ DosageTime(?d) ^ swrlb:greaterThan(?t, ?d, 30) -> NotifyDoctor(?n)",
+          "text": "Here is the final SWRL rule:\n\nPatientWithParkinsonDisease(?p) ^ hasFallingEventObservation(?p, ?o) ^ hasObservation(?o, ?obsAfterDosing) ^ swrlb:equivalent(?obsAfterDosing, true) -> NotifyDoctor(?p, ?o),
           "type": "ChatGeneration"
         }
       ]

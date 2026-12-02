@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": " Based on the examples and guidelines provided, here's the SWRL rule for the given natural language rule:\n\n```swrl\nPatient(?p) ^ hasPD(?p, true) ^ PDpatientFalllingEventObservation(?e) ^ hasPatient(?e, ?p) ^ hasDosageTime(?d) ^ DailyDosagePlan(?dp) ^ hasDosageTime(?dp, ?d) ^ swrlb:lessThan(timeInMinutes(now()) - timeInMinutes(?d), 30) -> NotifyDoctor(?p, true)\n```\n\nAssumptions made:\n- `hasPD(?p, true)` is a property to indicate that a patient has Parkinson's disease. This property should be defined in the ontology.\n- `timeInMinutes(now())`, `timeInMinutes(?d)` are functions to convert time values into minutes. These functions should be defined in the reasoner or ontology.",
+              "content": "PDpatientFalllingEventObservation(?e) ^ hasPatient(?e, ?p) ^ hasDisease(?p, ParkinsonsDisease) ^ hasObservationAfterDosing(?e, true) -> NotifyDoctor(?e)",
               "id": "run--019dda7b-919d-7541-863d-65600980394a-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": " Based on the examples and guidelines provided, here's the SWRL rule for the given natural language rule:\n\n```swrl\nPatient(?p) ^ hasPD(?p, true) ^ PDpatientFalllingEventObservation(?e) ^ hasPatient(?e, ?p) ^ hasDosageTime(?d) ^ DailyDosagePlan(?dp) ^ hasDosageTime(?dp, ?d) ^ swrlb:lessThan(timeInMinutes(now()) - timeInMinutes(?d), 30) -> NotifyDoctor(?p, true)\n```\n\nAssumptions made:\n- `hasPD(?p, true)` is a property to indicate that a patient has Parkinson's disease. This property should be defined in the ontology.\n- `timeInMinutes(now())`, `timeInMinutes(?d)` are functions to convert time values into minutes. These functions should be defined in the reasoner or ontology.",
+          "text": "PDpatientFalllingEventObservation(?e) ^ hasPatient(?e, ?p) ^ hasDisease(?p, ParkinsonsDisease) ^ hasObservationAfterDosing(?e, true) -> NotifyDoctor(?e)",
           "type": "ChatGeneration"
         }
       ]

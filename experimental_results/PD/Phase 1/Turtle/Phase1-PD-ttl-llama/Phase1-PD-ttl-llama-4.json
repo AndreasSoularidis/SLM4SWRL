@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "Here is the final SWRL rule:\n\n`PD_Patient(?p) ^ hasFallingEventObservation(?p, ?o) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n)`",
+          "text": "Here is the final SWRL rule:\n\n`PD_Patient(?p) ^ hasFallingEventObservation(?p, ?o) ^ obsAfterDosing(?o, true) ^ RecognizedEvent(?o) ^ AlertingNotification(?n) -> NotifyDoctor(?n)`",
           "type": "ChatGeneration"
         }
       ]

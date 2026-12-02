@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "```swrl\nPD_Patient(?p) ^ hasPersonalHealthRecord(?p, ?phr) ^ PDpatientFalllingEventObservation(?o) ^ hasAuthor(?o, ?doctor) ^ obsAfterDosing(?o, true) ^ hasDosageTime(?phr, ?dosageTime) ^ swrlb:timeDifference(?dosageTime, ?o, 30) -> NotifyDoctor(?doctor)\n```\n\nExplanation:\n- `PD_Patient(?p)` represents the patient with Parkinson disease.\n- `hasPersonalHealthRecord(?p, ?phr)` indicates that the patient has a personal health record.\n- `PDpatientFalllingEventObservation(?o)` represents the falling event observation.\n- `hasAuthor(?o, ?doctor)` indicates that the doctor is the author of the notification.\n- `obsAfterDosing(?o, true)` checks if the observation happened 30 minutes after dosing.\n- `hasDosageTime(?phr, ?dosageTime)` represents the dosage time in the patient's personal health record.\n- `swrlb:timeDifference(?dosageTime, ?o, 30)` calculates the time difference between the dosage time and the observation to ensure it is 30 minutes.\n\nThis SWRL rule ensures that all conditions are met before sending a notification alert to the doctor.",
+              "content": "PDpatient(?p) ^ hasParkinsonDisease(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasEventPatient(?o, ?p) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) ^ hasNotificationEvent(?n, ?o)",
               "id": "run--019ddec4-9c4a-73f1-813e-24006ae3b093-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "```swrl\nPD_Patient(?p) ^ hasPersonalHealthRecord(?p, ?phr) ^ PDpatientFalllingEventObservation(?o) ^ hasAuthor(?o, ?doctor) ^ obsAfterDosing(?o, true) ^ hasDosageTime(?phr, ?dosageTime) ^ swrlb:timeDifference(?dosageTime, ?o, 30) -> NotifyDoctor(?doctor)\n```\n\nExplanation:\n- `PD_Patient(?p)` represents the patient with Parkinson disease.\n- `hasPersonalHealthRecord(?p, ?phr)` indicates that the patient has a personal health record.\n- `PDpatientFalllingEventObservation(?o)` represents the falling event observation.\n- `hasAuthor(?o, ?doctor)` indicates that the doctor is the author of the notification.\n- `obsAfterDosing(?o, true)` checks if the observation happened 30 minutes after dosing.\n- `hasDosageTime(?phr, ?dosageTime)` represents the dosage time in the patient's personal health record.\n- `swrlb:timeDifference(?dosageTime, ?o, 30)` calculates the time difference between the dosage time and the observation to ensure it is 30 minutes.\n\nThis SWRL rule ensures that all conditions are met before sending a notification alert to the doctor.",
+          "text": "PDpatient(?p) ^ hasParkinsonDisease(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasEventPatient(?o, ?p) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) ^ hasNotificationEvent(?n, ?o)",
           "type": "ChatGeneration"
         }
       ]

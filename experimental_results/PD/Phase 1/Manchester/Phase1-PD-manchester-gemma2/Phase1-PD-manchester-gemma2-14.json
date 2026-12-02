@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "onto:PD_Patient(?p) ^ onto:PDpatientFalllingEventObservation(?p, ?o) ^ onto:obsAfterDosing(?o, true) -> onto:sendNotification(?p, true). \n\n\n",
+              "content": "onto:PD_Patient(?p) ^ onto:PDpatientFalllingEventObservation(?p, ?o) ^ sosa:resultTime(?o, ?t) ^ onto:ReceiveDose(?p, ?d) ^ swrlb:after(?d, ?t) -> onto:sendNotification(?p, true)",
               "id": "run--019e3c40-376c-7b90-a8a2-35f3b8ce505a-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "onto:PD_Patient(?p) ^ onto:PDpatientFalllingEventObservation(?p, ?o) ^ onto:obsAfterDosing(?o, true) -> onto:sendNotification(?p, true). \n\n\n",
+          "text": "onto:PD_Patient(?p) ^ onto:PDpatientFalllingEventObservation(?p, ?o) ^ sosa:resultTime(?o, ?t) ^ onto:ReceiveDose(?p, ?d) ^ swrlb:after(?d, ?t) -> onto:sendNotification(?p, true)",
           "type": "ChatGeneration"
         }
       ]

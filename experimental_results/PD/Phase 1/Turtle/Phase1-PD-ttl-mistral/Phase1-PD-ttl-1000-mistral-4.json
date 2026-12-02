@@ -49,7 +49,8 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": " Based on the provided examples, ontology, and guidelines, the SWRL rule for the given natural language rule is as follows:\n\n```swrl\nonto:PD_Patient(?p) ^ onto:PDpatientFalllingEventObservation(?e) ^ hasPersonalHealthRecord(?p, ?phr) ^ onto:hasPersonalHealthRecord(?p, ?phr) ^ onto:RecognizedEvent(?e) ^ onto:obsAfterDosing(?e, true) ^ onto:hasDosageTime(?d, ?dt) ^ onto:DailyDosagePlan(?d) -> onto:NotifyDoctor(?n)\n```\n\nThis rule states that if a patient with Parkinson's disease (?p) has a falling event observation (?e), and the observation happened 30 minutes after dosing (obsAfterDosing(?e, true)), then send a notification alert to the doctor (onto:NotifyDoctor(?n)). The variables used in the conclusion are present in the conditions. Each atom represents a class or object property with the appropriate number of variables.",
+              "content": " Based on the provided examples, ontology, and guidelines, the SWRL rule for the given natural language rule is as follows:\n\n```PD_Patient(?p) ^ hasPD(?p) ^ hasPDpatientFalllingEventObservation(?p, ?e) ^ hasAfterDosing(?e, true) ^ AlertingNotification(?n) -> onto:NotifyDoctor(?n, ?p)
+              ```\n\nThis rule states that if a patient with Parkinson's disease (?p) has a falling event observation (?e), and the observation happened 30 minutes after dosing (obsAfterDosing(?e, true)), then send a notification alert to the doctor (onto:NotifyDoctor(?n)). The variables used in the conclusion are present in the conditions. Each atom represents a class or object property with the appropriate number of variables.",
               "id": "run--019dd9ae-651d-7250-b966-e1ed22b72def-0",
               "invalid_tool_calls": [],
               "response_metadata": {

@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "```swrl\nPatient(?p) ^ PD_Patient(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasPersonalHealthRecord(?p, ?ehr) ^ hasDosageTime(?ehr, ?dosageTime) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) ^ sendsNotification(?n, \"Falling event 30 minutes after dosing\", ?doctor)\n```\n\nExplanation:\n- `Patient(?p)` and `PD_Patient(?p)` represent the patient with Parkinson's disease.\n- `PDpatientFalllingEventObservation(?o)` represents the falling event observation.\n- `hasPersonalHealthRecord(?p, ?ehr)` links the patient to their personal health record.\n- `hasDosageTime(?ehr, ?dosageTime)` indicates that there is a dosage time in the personal health record.\n- `obsAfterDosing(?o, true)` checks if the observation happened 30 minutes after dosing.\n- `NotifyDoctor(?n)` represents the notification to the doctor.\n- `sendsNotification(?n, \"Falling event 30 minutes after dosing\", ?doctor)` indicates that a notification is sent to the doctor with the specified message.",
+              "content": "PDpatient(?p) ^ hasParkinsonDisease(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasEventPatient(?o, ?p) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) ^ hasNotificationEvent(?n, ?o)",
               "id": "run--019e082e-05f7-72d2-ac7e-1358c5622bf0-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "```swrl\nPatient(?p) ^ PD_Patient(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasPersonalHealthRecord(?p, ?ehr) ^ hasDosageTime(?ehr, ?dosageTime) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) ^ sendsNotification(?n, \"Falling event 30 minutes after dosing\", ?doctor)\n```\n\nExplanation:\n- `Patient(?p)` and `PD_Patient(?p)` represent the patient with Parkinson's disease.\n- `PDpatientFalllingEventObservation(?o)` represents the falling event observation.\n- `hasPersonalHealthRecord(?p, ?ehr)` links the patient to their personal health record.\n- `hasDosageTime(?ehr, ?dosageTime)` indicates that there is a dosage time in the personal health record.\n- `obsAfterDosing(?o, true)` checks if the observation happened 30 minutes after dosing.\n- `NotifyDoctor(?n)` represents the notification to the doctor.\n- `sendsNotification(?n, \"Falling event 30 minutes after dosing\", ?doctor)` indicates that a notification is sent to the doctor with the specified message.",
+          "text": "PDpatient(?p) ^ hasParkinsonDisease(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasEventPatient(?o, ?p) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) ^ hasNotificationEvent(?n, ?o)",
           "type": "ChatGeneration"
         }
       ]

@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "PD_Patient(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasPersonalHealthRecord(?p, ?hr) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) \n",
+              "content": "PD_Patient(?p) ^ hasFalllingEventObservation(?p, ?o) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?p) \n",
               "id": "run--019dd9d9-f9a3-7023-b7d5-b27b4906e3fe-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": "PD_Patient(?p) ^ PDpatientFalllingEventObservation(?o) ^ hasPersonalHealthRecord(?p, ?hr) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n) \n",
+          "text": "PD_Patient(?p) ^ hasFalllingEventObservation(?p, ?o) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?p) \n",
           "type": "ChatGeneration"
         }
       ]

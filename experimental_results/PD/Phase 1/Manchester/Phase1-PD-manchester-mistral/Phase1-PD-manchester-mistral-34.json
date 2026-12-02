@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": " Based on the provided examples, ontology, and common guidelines, the SWRL rule for the given natural language rule is as follows:\n\n```swrl\nPerson(?p) ^ onto:PD_Patient(?p) ^ hasObservation(?p, ?o) ^ onto:PDpatientFalllingEventObservation(?o) ^ onto:obsAfterDosing(?o, true) ->onto:NotifyDoctor(?p, true).\n```\n\nThis rule states that if a person (?p), who is also a PD patient, has an observation (?o) of a falling event for a PD patient and the observation occurred 30 minutes after dosing (?o has obsAfterDosing property with value true), then send a notification alert to the doctor (onto:NotifyDoctor property with person (?p) as subject and true as object).",
+              "content": "Person(?p) ^ onto:PD_Patient(?p) ^ hasPDPatientFalllingEventObservation(?p, ?e) ^ onto:PDpatientFalllingEventObservation(?e) ^ onto:hasDosageTime(?e, ?d) ^ core:Time(?d) ^ swrlb:greaterThan(doseTime(?e), doseTime(?d)) ^ onto:NotifyDoctor(?n) -> onto:sendNotification(?n, true)",
               "id": "run--019e36c9-abc8-7110-884f-16738d2d3dfc-0",
               "invalid_tool_calls": [],
               "response_metadata": {
@@ -85,7 +85,7 @@
             "lc": 1,
             "type": "constructor"
           },
-          "text": " Based on the provided examples, ontology, and common guidelines, the SWRL rule for the given natural language rule is as follows:\n\n```swrl\nPerson(?p) ^ onto:PD_Patient(?p) ^ hasObservation(?p, ?o) ^ onto:PDpatientFalllingEventObservation(?o) ^ onto:obsAfterDosing(?o, true) ->onto:NotifyDoctor(?p, true).\n```\n\nThis rule states that if a person (?p), who is also a PD patient, has an observation (?o) of a falling event for a PD patient and the observation occurred 30 minutes after dosing (?o has obsAfterDosing property with value true), then send a notification alert to the doctor (onto:NotifyDoctor property with person (?p) as subject and true as object).",
+          "text": "Person(?p) ^ onto:PD_Patient(?p) ^ hasPDPatientFalllingEventObservation(?p, ?e) ^ onto:PDpatientFalllingEventObservation(?e) ^ onto:hasDosageTime(?e, ?d) ^ core:Time(?d) ^ swrlb:greaterThan(doseTime(?e), doseTime(?d)) ^ onto:NotifyDoctor(?n) -> onto:sendNotification(?n, true)",
           "type": "ChatGeneration"
         }
       ]

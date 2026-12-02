@@ -49,7 +49,7 @@
               "AIMessage"
             ],
             "kwargs": {
-              "content": "Here is the final SWRL rule:\n\n`PD_Patient(?p) ^ hasFallingEventObservation(?p, ?o) ^ obsAfterDosing(?o, true) -> NotifyDoctor(?n)`",
+              "content": "Here is the final SWRL rule:\n\n`PD_Patient(?p) ^ hasFallingEventObservation(?p, ?o) ^ obsAfterDosing(?o, true) ^ RecognizedEvent(?o) ^ AlertingNotification(?n) -> NotifyDoctor(?n`",
               "id": "run--019e12f7-1dc2-7472-ae5d-9b0f2c569e01-0",
               "invalid_tool_calls": [],
               "response_metadata": {
