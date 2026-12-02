@@ -43,6 +43,62 @@ For the sake of experimentation, for each domain 10 rules in NL were manually cr
 * If a missing dosing event has been observed for a patient with Parkinson disease more than 2 times, then send notification to the doctor for action.
 * If a patient with Parkinson disease has a dose plan every 4 hours, and tremor and bradykinesia of the upper limb is identified within the boundaries of this interval then send notification to the doctor for action.
 
+#### Industry 4.0
+* If two different states are both connected to the same transition, then both are synchronous states.
+* If two different states are both active at the same time (isActive = 'true'), then both are concurrent states.
+* If a state initializes a sequence and that sequence is a parent (top-level) sequence, then the state is an initial state.
+* If a state finalizes a sequence and that sequence is a parent sequence, then the state is a final state.
+* If a state is active, then it is the current state.
+* If a current state has a next state, then that state is a next state.
+* If a sequence is initialized by an initial state and finalized by a different final state, then the sequence is a parent sequence 
+* If a sequence is finalized by one state whose next state is the (different) state that initializes the same sequence, then the sequence is a loop.
+* If a transition leads from exactly one state to one other state (the source is connected to the transition, the transition to the target, and the target is the source's next state), then it is a one-to-one transition.
+* If one state is connected to a transition that is connected to two different next states, then the transition is a one-to-many transition (a fork).
+* If two different (source) states are connected to a transition that is connected to one common next state, and each (source) state has the common state as next state, then the transition is a many-to-one transition (a join)
+* If two different (source) states are connected to a transition which is connected to two different target states, and each source has both targets as next states, then the transition is a many-to-many transition.
+* If a state feeds two different transitions, and each of those transitions is also connected by another, distinct state, then the first state is a resource-shared state.
+* If a function is the state function of a state, then it is a state function.
+* If a function is the transition function of a transition, then it is a transition function.
+* If a function calls a service, then it is a request function.
+* If a transition's transition function returns 'true', then the transition is enabled
+* If a variable has data type 'boolean', then it is a digital variable.
+* If a variable has data type 'integer', then it is an analog variable.
+* If a variable has data type 'long', then it is an analog variable.
+* If a variable has data type 'float', then it is an analog variable.
+* If a variable has data type 'double', then it is an analog variable.
+* If a variable has data type 'string', then it is data.
+* If a variable has data type 'array', then it is data.
+* If a variable monitors an object, then it is an input.
+* If a variable acts over an object, then it is an output.
+* If a data item's transmitter identifier equals an actor's identifier, then that actor generates the data.
+* If a data item's receiver identifier equals an actor's identifier, then that actor receives the data.
+* If two agents have the same identifier, then they are the same individual.
+* If two services have the same URI, then they are the same individual.
+* If an agent belongs to architecture layer 1, then it is a Thing.
+* If an agent belongs to architecture layer 2, then it is a Device.
+* If an agent belongs to an architecture layer from 3 to 5 (inclusive), then it is a Software Resource.
+* If an agent has the feature 'Thing', then it is a Thing.
+* If an agent has the feature 'Device', then it is a Device.
+* If an agent has the feature 'Robot', then it is a Robot.
+* If an agent has the feature 'SoftwareResource', then it is a Software Resource.
+* If an agent supports both TCP and OPC UA, then its interoperability degree is High.
+* If an agent supports TCP and another protocol that is not OPC UA, then its interoperability degree is Medium.
+* If an agent supports OPC UA and another protocol that is not TCP, then its interoperability degree is Medium.
+* If an agent supports one protocol that is not TCP and a different protocol that is not OPC UA, then its interoperability degree is Low.
+* If a standard concerns content containing 'Thing', then it standardizes  Thing.
+* If a standard concerns content containing 'Device', then it standardizes  Device.
+* If a standard concerns content containing 'Robot', then it standardizes  Robot.
+* If a standard concerns content containing 'SoftwareResource', then it standardizes  Software Resource.
+* If a standard has an empty official resource, an empty DBpedia resource but an  non-empty software content, then its embedding capability is Low.
+* If a standard has an empty official resource, an empty DBpedia resource and empty software content, then its embedding capability is None.
+* If a standard has an empty official resource and an empty DBpedia resource, but non-empty software content, then its embedding capability is Low.
+* If a standard has an empty official resource and empty software content, but a non-empty DBpedia resource, then its embedding capability is Low.
+* If a standard has an empty DBpedia resource and empty software content, but a non-empty official resource, then its embedding capability is Low.
+* If a standard has an empty official resource, but a non-empty DBpedia resource and non-empty software content, then its embedding capability is Medium.
+* If a standard has an empty DBpedia resource, but a non-empty official resource and non-empty software content, then its embedding capability is Medium.
+* If a standard has empty software content, but a non-empty official resource and a non-empty DBpedia resource, then its embedding capability is Medium.
+* If a standard has a non-empty official resource, a non-empty DBpedia resource and non-empty software content, then its embedding capability is High.
+
 ### Prompt Engineering
 The framework follows the Few-Shot Prompt Engineering technique.
 ```` code
@@ -131,12 +187,19 @@ The framework follows the Few-Shot Prompt Engineering technique.
 ### Metrics
 
 #### SAR Domain
-<img width="2047" height="1305" alt="SAR_1" src="https://github.com/user-attachments/assets/6f54458e-7a95-4136-af5f-9a1e3f2a2f02" />
-<img width="2047" height="1311" alt="SAR_2" src="https://github.com/user-attachments/assets/c8abf3ca-68fc-4f79-946e-73c631dc52aa" />
+<img width="1164" height="736" alt="image" src="https://github.com/user-attachments/assets/c1c7bcaf-3864-416d-a6ee-f8150c5e322c" />
+<img width="1158" height="748" alt="image" src="https://github.com/user-attachments/assets/99b3d7e8-2fe0-4457-aa5a-19c80ff8f7b4" />
+
 
 #### PD Domain
-<img width="1934" height="1299" alt="PD_2" src="https://github.com/user-attachments/assets/4ad5d6d0-60ca-4edf-b2d2-6b5dbb46450e" />
-<img width="1941" height="1288" alt="PD_1" src="https://github.com/user-attachments/assets/142a5ea2-48a2-4823-b814-c618c531e932" />
+<img width="1088" height="728" alt="image" src="https://github.com/user-attachments/assets/dca1761c-ea6b-4437-aa53-cdad285aad77" />
+<img width="1100" height="724" alt="image" src="https://github.com/user-attachments/assets/6440f821-79fe-4b17-a206-57e09f340ea1" />
+
+
+#### Industry 4.0
+<img width="1150" height="740" alt="image" src="https://github.com/user-attachments/assets/567e40c6-8cab-44d9-a2d4-6172131b22b0" />
+<img width="1154" height="736" alt="image" src="https://github.com/user-attachments/assets/4e383cef-6d9c-48db-b77f-eb524c198500" />
+
 
 ## Guick Install
 Python 3.10
